@@ -56,7 +56,7 @@ How saving works, in short:
 - Sheets for the story, chapters, characters, places and notes, with portraits and place images
 - Story arcs on a tension curve, built from classic structures and checked against your chapters
 - Links between entries with `[[Title]]`, from a toolbar button or by typing `[[`, with suggestions, "also known as" names, and backlinks shown automatically
-- Relationships between characters, shown from both sides, in A–Z or your own order, and as a relationship map you can arrange, where selecting a character shows how their own sheet describes each relationship
+- Relationships between characters, shown from both sides, in A–Z or your own order, and as a relationship map you can arrange, flat or in 3D on a sphere you can turn, where selecting a character shows how their own sheet describes each relationship
 - A planning board for each story: idea cards and cards for chapters, characters, places and notes, connected by lines, laid out as a tree on a click, and saved as an image
 - Your own fields on characters, places, notes, chapters, story arcs and the story overview: one line, longer text, a choice list, a number or a date
 - Story time: real dates, plain days or a calendar of your own (months, weekdays, eras, leap years), times for chapters and single scenes, and a story timeline that shows flashbacks
@@ -80,6 +80,7 @@ How saving works, in short:
 **Saving and sharing**
 - Export the manuscript as a Word manuscript in standard format for submissions, a regular Word document with real headings, an e-book (EPUB) for e-readers and reading apps, a web page, Markdown or plain text, or print it or save it as PDF. The Word document, e-book and web page include your dedication, epigraph, acknowledgments and about the author.
 - Import chapters from Word (.docx), keeping italics, scene breaks, images and comments, or from text and Markdown files
+- Compare versions: set an AO3 download or saved AO3 page, a Word or text file, pasted text or a backup against your story, see every difference chapter by chapter, and take the changes you want
 - Optional AO3 sharing: copy a chapter for AO3 in one click and open the right page there
 - Backups of one story or all of them, optionally encrypted
 - Trash: deleted chapters, sheets, notes and whole stories wait there for 30 days, and come back with all their links
@@ -103,7 +104,7 @@ Quire needs JavaScript, which browsers allow by default. If you use a blocker su
 
 ## Questions
 
-**Is it really just one file?** Yes. The page, the styles and the program are all inside `quire.html` (about 1,058 KB empty). Your stories, images and history are stored in the same file when you save.
+**Is it really just one file?** Yes. The page, the styles and the program are all inside `quire.html` (about 1,100 KB empty). Your stories, images and history are stored in the same file when you save.
 
 **Can I use it on more than one computer?** Yes: save, take the file with you, and open it there. Use one copy at a time, so that two copies don't drift apart.
 

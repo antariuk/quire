@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E7x5mvNbALANYRc0kmxwIerwTB2osW/F//KfkJhx4z4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; media-src data: blob:; connect-src data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8nuNhMmUvoyUrh/BpkvbWy8plyrds9/SqI24pWtjGP0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; media-src data: blob:; connect-src data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Quire</title>
 <style>
 /* Layout: a writer's desk. Index of entries on the left, one manuscript-width sheet on the right. Red editing pencil is the only accent. */
@@ -308,12 +308,29 @@ select{padding-right:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .bd-li select{max-width:100%}
 @media print{.bd-tools,.bd-help,.bd-selbar,.bd-cbar{display:none}}
+.cmp-list{display:flex;flex-direction:column}
+.cmp-row{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.cmp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.cmp-h b{font-family:var(--f-display);font-size:15.5px;overflow-wrap:anywhere}
+.cmp-st{font-size:12.5px;color:var(--ink-2);white-space:nowrap}.cmp-st.chg{color:var(--pencil);font-weight:600}
+.cmp-pair{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.cmp-pair select{flex:0 1 22rem;min-width:0;max-width:100%}
+.cmp-act{display:flex;flex-wrap:wrap;gap:6px}.cmp-act:empty{display:none}
+.cmp-box{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.cmp-box .mg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cmp-view{max-height:min(70vh,40rem);overflow-y:auto}
+.cmp-gap{text-align:center;color:var(--ink-2);margin:.2em 0}
+#cmp-text{width:100%;min-height:9em;resize:vertical;font-family:var(--f-mono);font-size:12.5px}
 .rv-note{margin:0;padding:10px 12px;border:1px solid var(--hi-line);background:var(--hi-wash);border-radius:8px;font-size:13.5px}
 .rv-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--rule)}
 .rv-sheet{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
 .rv-f{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .rv-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px 16px;width:100%}
 .rv-two p{margin:2px 0 0;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rm.rm3{min-width:0;touch-action:none;cursor:grab;user-select:none}
+.rm3 .rm-l,.rm3 .rm-n{opacity:var(--d)}.rm3 .rm-l.dim{opacity:calc(var(--d) * .25)}.rm3 .rm-n.dim{opacity:calc(var(--d) * .5)}.rm3 .rm-l.on,.rm3 .rm-n.sel{opacity:1}
+.rm3 .rm-n text{font-size:inherit}.rm3 .rm-l text{stroke-width:7px}
+.rm-tools{flex-wrap:wrap;gap:6px;align-items:center}.rm-tools .seg-toggle{margin-left:0;margin-right:auto}
+.menu:not([open]) > .menu-pop{display:none}
 .rm-wrap{overflow-x:auto;margin:0 -8px}
 .rm{display:block;width:100%;min-width:520px;height:auto;font-family:var(--f-ui)}
 .rm-l line{stroke:color-mix(in oklab, var(--ink-2) 60%, transparent);stroke-width:1.8}
@@ -1554,6 +1571,7 @@ mark.spk.on,mark.spk.hl{background:var(--hi-wash)}
           <button data-menu="st-edit" data-needs-story>Chapter statuses…</button>
           <hr class="menu-sep">
           <button data-menu="replace" data-needs-story>Find and replace…</button>
+          <button data-menu="compare" data-needs-story>Compare versions…</button>
           <button data-menu="import" data-needs-story>Import chapters…</button>
         </div>
       </details>
@@ -1652,7 +1670,7 @@ mark.spk.on,mark.spk.hl{background:var(--hi-wash)}
           <div class="menu-row stack"><span>Snapshot after a pause in writing of</span><div class="seg-toggle" role="group" aria-label="Take a chapter snapshot after a pause of"><button data-set="hp" data-v="off">Off</button><button data-set="hp" data-v="30">30s</button><button data-set="hp" data-v="60">1m</button><button data-set="hp" data-v="120">2m</button><button data-set="hp" data-v="300">5m</button><button data-set="hp" data-v="600">10m</button></div></div>
           <hr class="menu-sep menu-sep-soft">
           <label class="menu-check"><input type="checkbox" id="histThinItem" data-toggle="hist-thin"><span>Thin out old versions <span class="muted">Off keeps every version forever. On keeps all from the last day, then hourly, daily and weekly ones, as chapters change.</span></span></label>
-          <div class="menu-row"><button class="btn small" data-menu="hist-thin-now" data-needs-story>Thin now</button><span class="muted">Applies that rule to every chapter of this story right away.</span></div>
+          <button class="menu-lab" data-menu="hist-thin-now" data-needs-story>Thin now <span class="muted">Applies that rule to every chapter of this story right away.</span></button>
           <label class="menu-check"><input type="checkbox" id="histFileItem" data-toggle="hist-file" checked><span>Include history in saved and downloaded files <span class="muted">Compressed. Off keeps the file smaller; the history then stays only in this browser.</span></span></label>
         </div></details>
       </div>
@@ -1675,6 +1693,7 @@ mark.spk.on,mark.spk.hl{background:var(--hi-wash)}
 <datalist id="jumpList"></datalist>
 <input type="file" id="importText" accept=".txt,.md,.markdown,.text,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
+<input type="file" id="cmpFile" accept=".html,.htm,.docx,.txt,.md,.markdown,.text,.json,text/html,text/plain,text/markdown,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 <input type="file" id="reviewFile" accept=".json,.docx,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 <input type="file" id="imageFile" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
 <input type="file" id="portraitFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
@@ -2007,8 +2026,8 @@ $('#themeEd').addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.id === 'teName') { ev.preventDefault(); const s = $('#themeEd [data-te-act="save"]'); if (s && !s.disabled) s.click(); }
 });
 
-function savePrefs(){ try { localStorage.setItem('storybible.ui', JSON.stringify({swo:S.senseOff, im:S.imgMax, xm:S.xMedia, stl:S.stLay, mf:S.menuFold, gg:S.gauges, sf:S.statFold, sbh:S.sbHide, sbc:!!S.sbCompact, sw:S.senseWords, tbo:S.thOrder, tbh:S.thHide, rf:S.refOn, rr:S.ref, cx:S.cardsFull, p:S.projectId, k:S.kind, tv:S.tagView, ts:S.tagSort, th:S.theme, sz:S.size, fo:S.focus, pw:S.pw, tw:S.tw, hp:S.histPause, ht:S.histThin, hf:S.histFile, wa:S.wordAll, wo:S.wordsOpen, ro:S.remindOn, rm:S.remindMin, cf:S.chFold, hn:S.hints, hc:S.chipHi, sa:S.splitAsk, sq:S.smartQ, qs:S.qStyle, sd:S.smartDash, se:S.smartEll, sm:S.sprintMin, sg:S.sprintGoal, ss:S.sprintSound, wf:S.webFonts, nv:S.nav, fx:S.focusX, ty:S.typewriter, rl:S.rdLevel, sl:S.statsLevel, tsp:S.tsSprint, tsw:S.tsWords, rd:S.rdOn, ind:!!S.indent, ao3:!!S.ao3, ptst:S.ptagStyle, skst:S.spkStyle, stc:!!S.stColors, eb:!!S.encBackups, ct:S.themes || [], wwo:!!S.watchOn, ww:S.watch || [], pb:!!S.progBar, o:S.openId || null, rx:[...(S.rdOff || [])]})); } catch {} }
-{ const pr = loadPrefs(); S.imgMax = ['small', 'large', 'keep'].includes(pr.im) ? pr.im : 'medium'; S.xMedia = ['link', 'out'].includes(pr.xm) ? pr.xm : 'std'; S.stLay = pr.stl; S.menuFold = Array.isArray(pr.mf) ? pr.mf.filter(x => typeof x === 'string' && x.length < 20).slice(0, 20) : []; S.gauges = pr.gg === 'plain' ? 'plain' : 'gauge'; S.statFold = Array.isArray(pr.sf) ? pr.sf.filter(x => typeof x === 'string' && x.length < 20).slice(0, 40) : []; S.sbHide = {}; if (pr.sbh && typeof pr.sbh === 'object' && !Array.isArray(pr.sbh)) for (const [k, v] of Object.entries(pr.sbh).slice(0, 500)) if (Array.isArray(v)) S.sbHide[k] = v.filter(x => SB_CATS.includes(x)); S.sbCompact = pr.sbc === true; S.senseWords = pr.sw && typeof pr.sw === 'object' && !Array.isArray(pr.sw) ? pr.sw : null; S.senseOff = Array.isArray(pr.swo) ? pr.swo.filter(x => typeof x === 'string' && /^[\p{L}'-]{1,40}\*?$/u.test(x)).slice(0, 200) : null; /* cleaned where it's used */ S.tagView = pr.tv === 'list' ? 'list' : 'cloud'; S.tagSort = pr.ts === 'az' ? 'az' : 'count'; S.wordAll = !!pr.wa; S.wordsOpen = !!pr.wo; S.chFold = !!pr.cf; S.hints = ['full','subtle','off'].includes(pr.hn) ? pr.hn : 'subtle'; S.chipHi = !!pr.hc; S.splitAsk = pr.sa !== false; S.smartQ = pr.sq !== false; S.qStyle = ['en','de','fr'].includes(pr.qs) ? pr.qs : 'en'; S.smartDash = pr.sd !== false; S.smartEll = pr.se !== false; S.remindOn = pr.ro !== false; S.remindMin = remindOK(pr.rm) ? String(Math.round(+pr.rm)) : '30'; S.sprintMin = +pr.sm >= 1 && +pr.sm <= 480 ? String(Math.round(+pr.sm)) : '30'; S.sprintSound = pr.ss !== false; S.sprintGoal = +pr.sg > 0 ? +pr.sg : '';
+function savePrefs(){ try { localStorage.setItem('storybible.ui', JSON.stringify({rm3:S.rm3, cph:S.cmpHide, swo:S.senseOff, im:S.imgMax, xm:S.xMedia, stl:S.stLay, mf:S.menuFold, gg:S.gauges, sf:S.statFold, sbh:S.sbHide, sbc:!!S.sbCompact, sw:S.senseWords, tbo:S.thOrder, tbh:S.thHide, rf:S.refOn, rr:S.ref, cx:S.cardsFull, p:S.projectId, k:S.kind, tv:S.tagView, ts:S.tagSort, th:S.theme, sz:S.size, fo:S.focus, pw:S.pw, tw:S.tw, hp:S.histPause, ht:S.histThin, hf:S.histFile, wa:S.wordAll, wo:S.wordsOpen, ro:S.remindOn, rm:S.remindMin, cf:S.chFold, hn:S.hints, hc:S.chipHi, sa:S.splitAsk, sq:S.smartQ, qs:S.qStyle, sd:S.smartDash, se:S.smartEll, sm:S.sprintMin, sg:S.sprintGoal, ss:S.sprintSound, wf:S.webFonts, nv:S.nav, fx:S.focusX, ty:S.typewriter, rl:S.rdLevel, sl:S.statsLevel, tsp:S.tsSprint, tsw:S.tsWords, rd:S.rdOn, ind:!!S.indent, ao3:!!S.ao3, ptst:S.ptagStyle, skst:S.spkStyle, stc:!!S.stColors, eb:!!S.encBackups, ct:S.themes || [], wwo:!!S.watchOn, ww:S.watch || [], pb:!!S.progBar, o:S.openId || null, rx:[...(S.rdOff || [])]})); } catch {} }
+{ const pr = loadPrefs(); S.rm3 = pr.rm3 === true; S.cmpHide = pr.cph === true; S.imgMax = ['small', 'large', 'keep'].includes(pr.im) ? pr.im : 'medium'; S.xMedia = ['link', 'out'].includes(pr.xm) ? pr.xm : 'std'; S.stLay = pr.stl; S.menuFold = Array.isArray(pr.mf) ? pr.mf.filter(x => typeof x === 'string' && x.length < 20).slice(0, 20) : []; S.gauges = pr.gg === 'plain' ? 'plain' : 'gauge'; S.statFold = Array.isArray(pr.sf) ? pr.sf.filter(x => typeof x === 'string' && x.length < 20).slice(0, 40) : []; S.sbHide = {}; if (pr.sbh && typeof pr.sbh === 'object' && !Array.isArray(pr.sbh)) for (const [k, v] of Object.entries(pr.sbh).slice(0, 500)) if (Array.isArray(v)) S.sbHide[k] = v.filter(x => SB_CATS.includes(x)); S.sbCompact = pr.sbc === true; S.senseWords = pr.sw && typeof pr.sw === 'object' && !Array.isArray(pr.sw) ? pr.sw : null; S.senseOff = Array.isArray(pr.swo) ? pr.swo.filter(x => typeof x === 'string' && /^[\p{L}'-]{1,40}\*?$/u.test(x)).slice(0, 200) : null; /* cleaned where it's used */ S.tagView = pr.tv === 'list' ? 'list' : 'cloud'; S.tagSort = pr.ts === 'az' ? 'az' : 'count'; S.wordAll = !!pr.wa; S.wordsOpen = !!pr.wo; S.chFold = !!pr.cf; S.hints = ['full','subtle','off'].includes(pr.hn) ? pr.hn : 'subtle'; S.chipHi = !!pr.hc; S.splitAsk = pr.sa !== false; S.smartQ = pr.sq !== false; S.qStyle = ['en','de','fr'].includes(pr.qs) ? pr.qs : 'en'; S.smartDash = pr.sd !== false; S.smartEll = pr.se !== false; S.remindOn = pr.ro !== false; S.remindMin = remindOK(pr.rm) ? String(Math.round(+pr.rm)) : '30'; S.sprintMin = +pr.sm >= 1 && +pr.sm <= 480 ? String(Math.round(+pr.sm)) : '30'; S.sprintSound = pr.ss !== false; S.sprintGoal = +pr.sg > 0 ? +pr.sg : '';
   S.cardsFull = pr.cx === true; S.thOrder = Array.isArray(pr.tbo) ? pr.tbo.filter(k => typeof k === 'string') : null; S.thHide = Array.isArray(pr.tbh) ? pr.tbh.filter(k => typeof k === 'string') : null; S.refOn = pr.rf === true; S.ref = typeof pr.rr === 'string' ? pr.rr : null; S.themes = themesClean(pr.ct); S.watchOn = pr.wwo === true; S.watch = wwClean(pr.ww); S.wwStamp = (S.wwStamp || 0) + 1;
   S.theme = ['light','twilight','dark','sepia','lamplight','ember'].includes(pr.th) || (typeof pr.th === 'string' && pr.th.startsWith('c:') && S.themes.some(x => 'c:' + x.id === pr.th)) ? pr.th : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); S.size = ['s','l'].includes(pr.sz) ? pr.sz : 'm';
   S.pw = ['narrow','medium','wide','full'].includes(pr.pw) ? pr.pw : 'medium'; S.tw = ['narrow','medium','wide','full'].includes(pr.tw) ? pr.tw : 'medium'; S.focus = !!pr.fo;
@@ -2116,6 +2135,7 @@ function normEntry(e){
   if ('relSort' in e && e.relSort !== 'az') delete e.relSort;
   if ('review' in e) { const r = e.review; if (e.kind === 'project' && isObj(r) && Number.isFinite(+r.at)) e.review = {at: +r.at, ...(typeof r.by === 'string' && r.by.trim() ? {by: r.by.trim().slice(0, 60)} : {})}; else delete e.review; }
   if ('revBase' in e && !(e.kind === 'chapter' && typeof e.revBase === 'string')) delete e.revBase;
+  if ('relPos3' in e) { const o = {}; if (e.kind === 'project' && isObj(e.relPos3)) for (const [k, v] of Object.entries(e.relPos3).slice(0, 2000)) if (/^[A-Za-z0-9-]{6,64}$/.test(k) && Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)) o[k] = v.map(n => Math.round(Math.max(-1.5, Math.min(1.5, n)) * 1000) / 1000); if (Object.keys(o).length) e.relPos3 = o; else delete e.relPos3; }
   if ('relPos' in e) { const o = {}; if (e.kind === 'project' && isObj(e.relPos)) for (const [k, v] of Object.entries(e.relPos).slice(0, 2000)) if (/^[A-Za-z0-9-]{6,64}$/.test(k) && Array.isArray(v) && v.length === 2 && v.every(Number.isFinite)) o[k] = [Math.max(0, Math.min(2000, Math.round(v[0]))), Math.max(0, Math.min(2000, Math.round(v[1])))]; if (Object.keys(o).length) e.relPos = o; else delete e.relPos; }
   if ('board' in e) { const b = e.kind === 'project' ? boardClean(e.board) : null; if (b) e.board = b; else delete e.board; }
   if ('statuses' in e) { const l = e.kind === 'project' ? stClean(e.statuses) : null; if (l) e.statuses = l; else delete e.statuses; }
@@ -2171,7 +2191,7 @@ function chapterLabels(){
 const titleOf = e => e ? (e.title || (KINDS[e.kind] ? KINDS[e.kind].untitled : 'Untitled story')) : '';
 
 /* text and counts */
-const META = new Set(['relPos','revBase','review','board','goal','goalPer','goalFrom','statuses','due','docOpt','kind','project','id','title','portrait','portraitOn','portraitShape','role','pov','povs','narration','when','structure','unit','status','target','tension','order','measure','fmt','created','updated','arcInner','arcWorld','arcWant','arcNeed','arcCost','sortCharacter','sortPlace','sortChapter','sortNote','msName','msByline','msContact','msFont','msPaper','msImg']);
+const META = new Set(['relPos','relPos3','revBase','review','board','goal','goalPer','goalFrom','statuses','due','docOpt','kind','project','id','title','portrait','portraitOn','portraitShape','role','pov','povs','narration','when','structure','unit','status','target','tension','order','measure','fmt','created','updated','arcInner','arcWorld','arcWant','arcNeed','arcCost','sortCharacter','sortPlace','sortChapter','sortNote','msName','msByline','msContact','msFont','msPaper','msImg']);
 function htmlText(h){
   return String(h || '')
     .replace(/[ \t]*[\r\n]+[ \t]*/g, ' ')
@@ -3055,8 +3075,9 @@ function renderDesk(){
   if (!projects().length) { desk.innerHTML = emptyHTML(); focusGuard(); return; }
   const e = S.openId && S.entries.get(S.openId);
   if (e && e.project === S.projectId) { desk.innerHTML = editorHTML(e); if (e.kind === 'chapter') { histPrime(e, activeDraft(e)); if (S.mg && S.mg.ch === e.id) mgRender(); else if (S.dp && S.dp.ch === e.id) draftPanelOpen(e); else { S.mg = null; S.dp = null; } } else { S.mg = null; S.dp = null; } }
-  else { S.openId = null; const p = project(); desk.innerHTML = !p ? '' : S.panel === 'stats' ? statsHTML(p) : S.panel === 'replace' ? replaceHTML(p) : S.panel === 'tags' ? tagsPageHTML(p) : S.panel === 'import' ? importHTML(p) : S.panel === 'relmap' ? relMapHTML(p) : S.panel === 'review' ? reviewHTML(p) : S.panel === 'board' ? boardHTML(p) : S.nav === 'tabs' && S.panel === 'list' && KINDS[S.kind] ? listPageHTML(p) : S.nav === 'tabs' && S.panel === 'search' ? searchPageHTML(p) : overviewHTML(p); }
+  else { S.openId = null; const p = project(); desk.innerHTML = !p ? '' : S.panel === 'stats' ? statsHTML(p) : S.panel === 'replace' ? replaceHTML(p) : S.panel === 'tags' ? tagsPageHTML(p) : S.panel === 'import' ? importHTML(p) : S.panel === 'relmap' ? relMapHTML(p) : S.panel === 'review' ? reviewHTML(p) : S.panel === 'compare' ? compareHTML(p) : S.panel === 'board' ? boardHTML(p) : S.nav === 'tabs' && S.panel === 'list' && KINDS[S.kind] ? listPageHTML(p) : S.nav === 'tabs' && S.panel === 'search' ? searchPageHTML(p) : overviewHTML(p); }
   afterRender(desk);
+  if ($('#cmp-view')) cmpPaint(false);
   if ($('#bdVp')) { const fresh = !(S.bdV && S.bdV[S.projectId]); bdLines(); if (fresh) bdFit(); }
   refRender();
   focusGuard();
@@ -4350,7 +4371,7 @@ function navArrive(){
 function navLabel(x){
   const e = x.id && S.entries.get(x.id), other = x.pid !== S.projectId && S.entries.get(x.pid);
   const t = e ? (e.kind === 'chapter' && !other ? `${chapterLabels().get(e.id) || 'Chapter'}: ${titleOf(e)}` : titleOf(e))
-    : ({overview: 'the story overview', stats: 'Stats', tags: x.tag ? `the tag “${x.tag}”` : 'Tags', replace: 'Find and replace', import: 'Import', search: x.sq ? `Search “${x.sq}”` : 'Search', read: 'the read-through', milestones: 'Milestones', bin: 'Trash', board: 'the planning board', relmap: 'the relationship map', review: 'the review'}[x.panel] || (x.panel === 'list' && KINDS[x.kind] ? KINDS[x.kind].plural : 'the page before'));
+    : ({overview: 'the story overview', stats: 'Stats', tags: x.tag ? `the tag “${x.tag}”` : 'Tags', replace: 'Find and replace', compare: 'Compare versions', import: 'Import', search: x.sq ? `Search “${x.sq}”` : 'Search', read: 'the read-through', milestones: 'Milestones', bin: 'Trash', board: 'the planning board', relmap: 'the relationship map', review: 'the review'}[x.panel] || (x.panel === 'list' && KINDS[x.kind] ? KINDS[x.kind].plural : 'the page before'));
   return other ? `${t} in “${titleOf(other)}”` : t;
 }
 function navBar(){
@@ -4406,19 +4427,20 @@ function reviewTake(data, by){
   for (const raw of valid) {
     if (raw.id !== pid && raw.project !== pid) continue;
     const mine = S.entries.get(raw.id), x = migrate(JSON.parse(JSON.stringify(raw)));
-    if (!mine) { if (x.kind !== 'project') rv.added.push(x); continue; }
-    if (x.kind === 'chapter') {
+    if (mine && x.kind === 'chapter') {
       const theirs = sanitize(x.body || ''), base = typeof raw.revBase === 'string' ? sanitize(nlFix(raw.revBase)) : sanitize(mine.body || '');
-      if (theirs === base) continue;
-      rv.chapters.push({id: mine.id, dr: rvDraft(mine, `Review: ${name}, ${at}`, theirs, base)});
-    } else {
-      const fields = [...new Set([...rvFields(x), ...rvFields(mine)])].filter(k => k !== 'body' || x.kind !== 'chapter').filter(k => rvShow(x, k, x[k]) !== rvShow(mine, k, mine[k]) || ((RICH[x.kind] || []).includes(k) && sanitize(x[k] || '') !== sanitize(mine[k] || '')));
-      if (fields.length) rv.sheets.push({id: mine.id, theirs: x, fields});
-    }
+      if (theirs !== base) rv.chapters.push({id: mine.id, dr: rvDraft(mine, `Review: ${name}, ${at}`, theirs, base)});
+    } else rvSheet(rv, mine, x);
   }
   S.rev = rv; showPanel('review');
   toast(rv.chapters.length || rv.sheets.length || rv.added.length ? `Review from ${name} brought in.` : `Nothing in the review differs from your story.`);
   return true;
+}
+/* A sheet or note from another copy: new ones are offered to add, changed fields to take one by one */
+function rvSheet(rv, mine, x){
+  if (!mine) { if (x.kind !== 'project') rv.added.push(x); return; }
+  const fields = [...new Set([...rvFields(x), ...rvFields(mine)])].filter(k => rvShow(x, k, x[k]) !== rvShow(mine, k, mine[k]) || ((RICH[x.kind] || []).includes(k) && sanitize(x[k] || '') !== sanitize(mine[k] || '')));
+  if (fields.length) rv.sheets.push({id: mine.id, theirs: x, fields});
 }
 function rvDraft(c, name, body, base){
   const ds = c.drafts || [], now = Date.now(); let id; do id = 'd' + Math.random().toString(36).slice(2, 10); while (ds.some(x => x.id === id));
@@ -4429,13 +4451,18 @@ function reviewHTML(p){
   const top = `<div class="sheet-top"><span class="eyebrow">Review</span><span class="wc mono">${esc(p.title || 'Untitled story')}</span></div>`;
   if (!rv) return `<article class="sheet">${top}<p class="hint">No review brought in during this visit. Options → Bring in a review… reads a review copy your reviewer sent back, or a Word file with tracked changes. Drafts made from earlier reviews are still in their chapters.</p></article>`;
   const chs = rv.chapters.map(x => { const c = S.entries.get(x.id), d = c && draftOf(c, x.dr); return c && d ? `<div class="rv-row"><span><b>${esc(labels.get(c.id) || 'Chapter')}: ${esc(titleOf(c))}</b><span class="muted"> · ${esc(d.name)}</span></span><button class="btn small" data-act="rv-merge" data-id="${esc(c.id)}" data-dr="${esc(d.id)}">Merge changes…</button></div>` : ''; }).join('');
-  const sheets = rv.sheets.map((s, i) => { const e = S.entries.get(s.id); if (!e) return ''; return `<div class="rv-sheet"><b>${esc(e.kind === 'project' ? 'Story overview' : `${KINDS[e.kind].one}: ${titleOf(e)}`)}</b>${s.fields.map(k => { const lab = k === 'tags' ? 'Tags' : k === 'title' ? 'Title' : ((flatFields(F[e.kind] || []).find(d => d.k === k) || MATTER.map(m => ({k: m[0], label: m[1]})).find(d => d.k === k) || {}).label) || (k === 'body' ? 'Text' : k);
-    return `<div class="rv-f"><span class="lab">${esc(lab)}</span><div class="rv-two"><div><span class="hint">Yours</span><p>${esc(rvShow(e, k, e[k]).slice(0, 600)) || '<span class="muted">empty</span>'}</p></div><div><span class="hint">${esc(rv.by)}</span><p>${esc(rvShow(s.theirs, k, s.theirs[k]).slice(0, 600)) || '<span class="muted">empty</span>'}</p></div></div><button class="btn small" data-act="rv-take" data-i="${i}" data-k="${esc(k)}">Take ${esc(rv.by)}’s</button></div>`; }).join('')}</div>`; }).join('');
-  const added = rv.added.map((x, i) => `<div class="rv-row"><span><b>${esc(KINDS[x.kind].one)}: ${esc(titleOf(x))}</b><span class="muted"> · new in the review</span></span><button class="btn small" data-act="rv-add" data-i="${i}">Add to the story</button></div>`).join('');
+  const sheets = rvSheetsHTML(rv), added = rvAddedHTML(rv);
   return `<article class="sheet rv">${top}<h2 class="read-title">Review from ${esc(rv.by)}</h2>
     ${rv.unmatched && rv.unmatched.length ? `<p class="hint">These parts of the Word file didn’t match a chapter by title, so they’re left out: ${esc(rv.unmatched.join(', '))}.</p>` : ''}
     <h3 class="group">Chapters</h3>${chs || '<p class="hint">No chapter text changed.</p>'}<p class="hint">Each changed chapter has a new draft with the review. Merge changes shows every change; take or leave each one. Comments come along.</p>
     ${sheets ? `<h3 class="group">Sheets and notes</h3>${sheets}` : ''}${added ? `<h3 class="group">New in the review</h3>${added}` : ''}</article>`;
+}
+function rvSheetsHTML(rv){
+  return rv.sheets.map((s, i) => { const e = S.entries.get(s.id); if (!e) return ''; return `<div class="rv-sheet"><b>${esc(e.kind === 'project' ? 'Story overview' : `${KINDS[e.kind].one}: ${titleOf(e)}`)}</b>${s.fields.map(k => { const lab = k === 'tags' ? 'Tags' : k === 'title' ? 'Title' : ((flatFields(F[e.kind] || []).find(d => d.k === k) || MATTER.map(m => ({k: m[0], label: m[1]})).find(d => d.k === k) || {}).label) || (k === 'body' ? 'Text' : k);
+    return `<div class="rv-f"><span class="lab">${esc(lab)}</span><div class="rv-two"><div><span class="hint">Yours</span><p>${esc(rvShow(e, k, e[k]).slice(0, 600)) || '<span class="muted">empty</span>'}</p></div><div><span class="hint">${esc(rv.who || rv.by)}</span><p>${esc(rvShow(s.theirs, k, s.theirs[k]).slice(0, 600)) || '<span class="muted">empty</span>'}</p></div></div><button class="btn small" data-act="rv-take" data-i="${i}" data-k="${esc(k)}">Take ${esc(rv.by)}’s</button></div>`; }).join('')}</div>`; }).join('');
+}
+function rvAddedHTML(rv){
+  return rv.added.map((x, i) => `<div class="rv-row"><span><b>${esc(KINDS[x.kind].one)}: ${esc(titleOf(x))}</b><span class="muted"> · ${rv.cmp ? 'only in the backup' : 'new in the review'}</span></span><button class="btn small" data-act="rv-add" data-i="${i}">Add to the story</button></div>`).join('');
 }
 async function reviewIn(file){
   if (/\.docx$/i.test(file.name || '')) {
@@ -4460,6 +4487,269 @@ async function reviewIn(file){
   if (!data || data.format !== 'story-bible' || !Array.isArray(data.entries)) { toast('That file isn’t a Quire review copy.'); return; }
   if (!reviewTake(data)) toast('That review is for a story that isn’t in this notebook.');
 }
+/* ---------- compare versions (Story ▾ → Compare versions…) ----------
+   Sets another version against the open story: an AO3 download or saved AO3 page, a Word document, a text or Markdown file,
+   pasted text, or a Quire backup. Chapters are paired by title, then by the words they share; every pair can be changed.
+   Nothing in the story changes until the writer brings a chapter into a draft (Merge changes then takes or leaves each change)
+   or adds one. Text from outside Quire is compared in the plain form Quire would post to AO3 (no marks, links, images or videos),
+   with its quotes, dashes and ellipses matched to the story's own style, and changes in quote or dash style alone don't count. */
+const cmpTitle = n => n ? n.textContent.replace(/\s+/g, ' ').trim() : '';
+const cmpBody = n => { const c = n.cloneNode(true); c.querySelectorAll('.landmark,.preface,.notes,.summary,.endnote-link,[role=complementary],nav,.navigation,.actions,form,script,style').forEach(x => x.remove()); return c.innerHTML; };
+/* AO3 layouts: a saved work or chapter page (.chapter#chapter-N wrappers), the HTML download (#chapters with .meta headings
+   before each .userstuff), and one-shots (a single .userstuff). Summaries, notes and end notes are left out. */
+function cmpAO3(doc){
+  const text = x => [...x.querySelectorAll('.userstuff')].find(u => !u.closest('.preface, .notes, .summary, .end, blockquote')), out = [], w = [...doc.querySelectorAll('#chapters .chapter[id^="chapter-"]')].filter(text);
+  if (w.length) { for (const x of w) out.push({head: cmpTitle(x.querySelector('.preface .title, h3.title, h2.title')), html: cmpBody(text(x))}); return out; }
+  const root = doc.querySelector('#chapters');
+  if (root) {
+    let head = '';
+    for (const x of root.children) {
+      if (x.classList.contains('meta')) head = cmpTitle(x.querySelector('h2, h3'));
+      else if (x.classList.contains('userstuff')) { out.push({head, html: cmpBody(x)}); head = ''; }
+    }
+    if (!out.length) out.push({head: '', html: cmpBody(root)});
+    return out;
+  }
+  const u = text(doc);
+  return u ? [{head: '', html: cmpBody(u)}] : null;
+}
+/* Any other page: its main text, split into chapters at its top headings when there are several */
+function cmpGeneric(doc){
+  const root = doc.querySelector('article, main, #content, #main') || doc.body; if (!root) return [];
+  root.querySelectorAll('nav,header,footer,aside,form,script,style').forEach(x => x.remove());
+  const t = tpl(sanitize(root.innerHTML)), kids = [...t.content.childNodes], heads = kids.filter(n => n.nodeName === 'H2');
+  if (heads.length < 2) { if (heads[0] && heads[0] === t.content.firstElementChild) { heads[0].remove(); return [{head: cmpTitle(heads[0]), html: t.innerHTML}]; } return [{head: '', html: t.innerHTML}]; }
+  const out = [], box = document.createElement('div'); let head = '';
+  const close = () => { if (box.innerHTML.trim()) out.push({head, html: box.innerHTML}); box.innerHTML = ''; };
+  for (const n of kids) { if (n.nodeName === 'H2') { close(); head = cmpTitle(n); } else box.appendChild(n); }
+  close(); return out;
+}
+function cmpHTML(text){
+  const doc = new DOMParser().parseFromString(String(text || ''), 'text/html');
+  return (cmpAO3(doc) || cmpGeneric(doc)).map(x => { const html = sanitize(nlFix(x.html)); return {...chHead(x.head), html, words: countWords(htmlText(html))}; });
+}
+/* Quotes, dashes and ellipses as this story types them (Options → Typing) */
+function cmpStyle(html){
+  if (!S.smartQ) return html;
+  const t = tpl(html), q = QSTYLE[S.qStyle] || QSTYLE.en;
+  for (const b of t.content.querySelectorAll('p,h2,h3,li,blockquote')) {
+    if (b.querySelector('p,li,h2,h3')) continue;
+    let prev = ''; const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const v = smartText(n.nodeValue.replace(/[“”„‟«»]/g, '"').replace(/[‘’‚‛‹›]/g, "'").replace(/[  ](?=["'!?;:])|(?<=["'])[  ]/g, ''), prev, q); n.nodeValue = v; prev = (prev + v).slice(-400); }
+  }
+  return t.innerHTML;
+}
+const cmpFold = h => String(h || '').replace(/&nbsp;|[   ]/g, ' ').replace(/[“”„‟«»"]/g, '"').replace(/[‘’‚‛‹›']/g, "'").replace(/—|–|--/g, '-').replace(/…/g, '...').replace(/\s*(["'-])\s*/g, '$1').replace(/\s+/g, ' ').trim();
+const cmpPlain = h => { const xm = S.xMedia; S.xMedia = 'out'; try { return sanitize(ao3Convert(h || '').html); } finally { S.xMedia = xm; } };   /* videos and music aren't compared */
+function cmpStart(name, chs, src, from){
+  const p = project(); if (!p) return;
+  chs = (chs || []).filter(c => c.words || c.id || /<img/.test(c.html)).slice(0, 2000);
+  if (!chs.length) { toast('Quire found no text to compare in that.'); return; }
+  const raw = src === 'backup' || src === 'loose';
+  for (const c of chs) if (!raw) c.plain = cmpStyle(cmpPlain(c.html));
+  S.cmp = {pid: p.id, name: String(name || 'the file').slice(0, 60), src: src || 'file', chs, pair: [], plan: [], open: -1, cur: 0, from: from || (S.cmp && S.cmp.pid === p.id ? S.cmp.from : S.cmpFrom) || null};
+  cmpPair();
+  const i = S.cmp.from ? S.cmp.pair.indexOf(S.cmp.from) : -1;
+  if (i >= 0 && cmpPlan(i) && cmpPlan(i).n) S.cmp.open = i;
+  if (S.panel !== 'compare') showPanel('compare'); else renderDesk();
+}
+function cmpPair(){
+  const m = S.cmp, mine = manuscript(), used = new Set(), norm = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  m.pair = m.chs.map(x => { const c = x.id && S.entries.get(x.id); return c && c.kind === 'chapter' && c.project === m.pid ? (used.add(c.id), c.id) : ''; });
+  m.plan = [];
+  if (m.src === 'backup') return;
+  m.chs.forEach((x, i) => { if (m.pair[i] || !norm(x.title)) return; const c = mine.find(c => !used.has(c.id) && norm(c.title) === norm(x.title)); if (c) { used.add(c.id); m.pair[i] = c.id; } });
+  if (m.chs.length === 1 && !m.pair[0] && m.from && S.entries.has(m.from) && !used.has(m.from)) { m.pair[0] = m.from; used.add(m.from); }
+  const bag = h => new Set(htmlText(h).toLowerCase().match(/[\p{L}\p{N}’']+/gu) || []);
+  const left = m.chs.map((x, i) => i).filter(i => !m.pair[i]), cand = mine.filter(c => !used.has(c.id)), pairs = [];
+  if (!left.length || !cand.length || left.length * cand.length > 250000) return;
+  const B = cand.map(c => [c.id, bag(c.body || '')]);
+  for (const i of left) { const a = bag(m.chs[i].html); for (const [id, b] of B) { let n = 0; for (const w of a) if (b.has(w)) n++; const s = n / (a.size + b.size - n || 1); if (s >= .5) pairs.push([s, i, id]); } }
+  pairs.sort((x, y) => y[0] - x[0]);
+  for (const [, i, id] of pairs) if (!m.pair[i] && !used.has(id)) { m.pair[i] = id; used.add(id); }
+}
+/* A paragraph as words that carry their formatting, so a word put in italics counts as changed */
+function cmpToks(h){
+  const out = [];
+  const walk = (n, open, sig) => { for (const c of n.childNodes) {
+    if (c.nodeType === 3) { for (const w of c.nodeValue.match(/\s+|\S+/g) || []) out.push(/^\s+$/.test(w) ? {k: ' ', h: ' '} : {k: sig + '\u0001' + w, h: open.map(x => x[0]).join('') + esc(w) + open.map(x => x[1]).reverse().join('')}); continue; }
+    if (c.nodeType !== 1) continue;
+    if (c.tagName === 'BR' || c.tagName === 'IMG' || c.classList.contains('embed')) { out.push({k: c.outerHTML, h: c.outerHTML}); continue; }
+    const st = c.cloneNode(false).outerHTML, end = `</${c.tagName.toLowerCase()}>`, s1 = st.slice(0, st.length - end.length);
+    walk(c, [...open, [s1, end]], sig + s1);
+  } };
+  walk(tpl(h).content, [], ''); return out;
+}
+/* Every difference between the story's text (a) and the other version (b): paragraphs lined up first, then words. With fold,
+   differences in quote, dash or ellipsis style alone don't count. Items keep both sides so a draft can take only what counts. */
+function cmpDiff(a, b, fold){
+  const P = {chg: [], items: []}, same = (x, y) => fold ? cmpFold(x) === cmpFold(y) : x === y;
+  const mark = (k, o, n) => `<span class="mg mg-w" data-mg="${k}">${o ? `<del>${o}</del>` : ''}${n ? `<ins>${n}</ins>` : ''}</span>`;
+  const blk = (o, n) => { const oh = o.join(''), nh = n.join(''); if (!oh && !nh) return; if (same(oh, nh)) { P.items.push({h: oh, keep: oh, take: oh}); return; }
+    const k = P.chg.push(1) - 1; P.items.push({real: 1, keep: oh, take: nh, h: `<div class="mg mg-b" data-mg="${k}">${oh ? `<div class="mg-o">${oh}</div>` : ''}${nh ? `<div class="mg-n">${nh}</div>` : ''}</div>`}); };
+  const para = (x, y) => {
+    const ex = tpl(x).content.firstElementChild, ey = tpl(y).content.firstElementChild;
+    if (!ex || !ey || ex.tagName !== ey.tagName || !/^(P|H2|H3|LI)$/.test(ex.tagName)) return blk([x], [y]);
+    const A = cmpToks(ex.innerHTML), B = cmpToks(ey.innerHTML), st = ex.cloneNode(false).outerHTML, end = `</${ex.tagName.toLowerCase()}>`;
+    let i = 0, j = 0, h = '', run = null, sp = '', real = 0;
+    const flush = () => { if (!run) return; const o = run.o.map(t => t.h).join(''), n = run.n.map(t => t.h).join('');
+      if (same(run.o.map(t => t.k).join(''), run.n.map(t => t.k).join(''))) h += o; else { h += mark(P.chg.push(1) - 1, o, n); real = 1; } run = null; };
+    for (const [op] of diffOps(A.map(t => t.k), B.map(t => t.k))) {
+      if (op === '=') { const t = A[i++]; j++; if (run && t.k === ' ' && !sp) { sp = t.h; continue; } if (sp) { flush(); h += sp; sp = ''; } flush(); h += t.h; continue; }
+      if (!run) run = {o: [], n: []}; else if (sp) { run.o.push({k: ' ', h: sp}); run.n.push({k: ' ', h: sp}); } sp = '';
+      if (op === '-') run.o.push(A[i++]); else run.n.push(B[j++]);
+    }
+    flush(); h += sp;
+    P.items.push({real, keep: x, take: y, h: st + h + end});
+  };
+  const ba = mgBlocks(a), bb = mgBlocks(b);
+  for (const r of diff3(ba, ba, bb)) {
+    if (r.k !== 'draft') { const v = (r.v || []).join(''); if (v) P.items.push({h: v, keep: v, take: v}); continue; }
+    const R = r.o, N = r.n, n = R.length, m = N.length;
+    if (!n || !m || n * m > 900) { blk(R, N); continue; }
+    const sim = R.map(x => N.map(y => mgSim(x, y))), V = [...Array(n + 1)].map(() => new Float64Array(m + 1));
+    for (let x = n - 1; x >= 0; x--) for (let y = m - 1; y >= 0; y--) V[x][y] = Math.max(V[x + 1][y], V[x][y + 1], sim[x][y] >= 0.3 ? sim[x][y] + V[x + 1][y + 1] : -1);
+    let x = 0, y = 0, pr = [], pn = [];
+    while (x < n || y < m) {
+      if (x < n && y < m && sim[x][y] >= 0.3 && V[x][y] === sim[x][y] + V[x + 1][y + 1]) { blk(pr, pn); pr = []; pn = []; para(R[x], N[y]); x++; y++; }
+      else if (x < n && (y >= m || V[x][y] === V[x + 1][y])) pr.push(R[x++]);
+      else pn.push(N[y++]);
+    }
+    blk(pr, pn);
+  }
+  return P;
+}
+/* The differences for one pair; worked out again only when the chapter or the pairing changes */
+function cmpPlan(i){
+  const m = S.cmp, id = m && m.pair[i], c = id && S.entries.get(id); if (!c) return null;
+  const old = m.plan[i]; if (old && old.id === id && old.at === c.updated) return old;
+  const raw = m.src === 'backup' || m.src === 'loose', x = m.chs[i], bare = h => h.replace(/<\/?(b|i|u|s|em|strong|sub|sup|small|a)\b[^>]*>/g, '');
+  let base = raw ? sanitize(c.body || '') : cmpPlain(c.body || ''), theirs = raw ? sanitize(x.html) : x.plain;
+  if (x.bare) { base = bare(base); theirs = bare(theirs); }   /* a plain text file has no formatting to compare */
+  const P = cmpDiff(base, theirs, !raw);
+  return m.plan[i] = {id, at: c.updated, base, theirs, P, n: P.chg.length};
+}
+const cmpViewHTML = (pl, hide) => { const out = []; let gap = false;
+  for (const it of pl.P.items) { if (hide && !it.real) { if (!gap && out.length) out.push('<p class="cmp-gap" aria-hidden="true">…</p>'); gap = true; continue; } gap = false; out.push(it.h); }
+  return out.join(''); };
+function cmpPaint(scroll){
+  const m = S.cmp, pl = m && m.open >= 0 && cmpPlan(m.open); if (!pl || !pl.n) return;
+  m.cur = Math.max(0, Math.min(m.cur, pl.n - 1));
+  $$('#cmp-view .mg').forEach(el => el.classList.toggle('cur', +el.dataset.mg === m.cur));
+  const pos = $('#cmp-pos'); if (pos) pos.textContent = `${m.cur + 1} of ${pl.n}`;
+  if (scroll) mgScroll('#cmp-view', m.cur);
+}
+/* The draft a file brings in: the story's plain text with only the changed paragraphs taken from the file, so Merge changes shows those and keeps the story's marks */
+const cmpDraftBody = pl => sanitize(pl.P.items.map(it => it.real ? it.take : it.keep).join(''));
+function compareHTML(p){
+  const m = S.cmp && S.cmp.pid === p.id ? S.cmp : null, labels = chapterLabels(), mine = manuscript();
+  const top = `<div class="sheet-top"><button class="btn ghost back" data-act="back">← Menu</button><span class="eyebrow">Compare versions</span><span class="wc mono">${esc(p.title || 'Untitled story')}</span></div>`;
+  const src = `<div class="imp-src"><p class="stat-note">Set another version against this story to see every difference: an AO3 download (HTML) or a saved AO3 chapter page, a Word document, a .txt or .md file, a Quire backup, or text pasted below. Nothing in your story changes until you bring a chapter into a draft or add one.</p>
+    <div class="imp-row"><button class="btn" data-act="cmp-file">Choose a file…</button>${m ? `<span class="mono muted">${esc(m.name)}</span><button class="btn ghost small" data-act="cmp-clear">Clear</button>` : ''}</div>
+    ${m ? '' : `<textarea id="cmp-text" placeholder="…or paste a chapter or a whole story here, for example from AO3’s Edit chapter box" aria-label="Text to compare" spellcheck="false"></textarea><div class="imp-row"><button class="btn small" data-act="cmp-paste">Compare this text</button></div>`}</div>`;
+  if (!m) return `<article class="sheet" data-panel="compare"><h2 class="vh">Compare versions</h2>${top}${src}</article>`;
+  const other = m.src === 'backup' || m.src === 'loose' ? 'backup' : 'file';
+  const opts = id => `<option value="">Not in the story</option>` + mine.map(c => `<option value="${esc(c.id)}"${c.id === id ? ' selected' : ''}>${esc(labels.get(c.id) || 'Chapter')}${c.title ? `: ${esc(c.title)}` : ''}</option>`).join('');
+  let nChg = 0, nSame = 0;
+  const rows = m.chs.map((x, i) => {
+    const pl = cmpPlan(i), n = pl ? pl.n : 0, c = pl && S.entries.get(pl.id), xt = x.title || (x.unit && x.unit !== 'Chapter' ? x.unit : '') || `Part ${i + 1}`;
+    if (pl) { if (n) nChg++; else nSame++; }
+    const open = m.open === i && n;
+    return `<div class="cmp-row${open ? ' on' : ''}">
+      <div class="cmp-h"><span><b>${esc(xt)}</b> <span class="muted mono">${esc(words(x.words))}</span></span><span class="cmp-st${n ? ' chg' : ''}">${!m.pair[i] ? `Only in the ${other}` : n ? esc(plural(n, 'change')) : 'Same'}</span></div>
+      <label class="cmp-pair"><span class="lab">In the story</span><select data-cmp-pair="${i}" aria-label="Story chapter for ${esc(xt)}">${opts(m.pair[i])}</select>${c ? `<span class="muted mono">${esc(words(bodyWords(c)))}</span>` : ''}</label>
+      <div class="cmp-act">${n ? `<button class="btn small" data-act="cmp-show" data-i="${i}" aria-expanded="${!!open}">${open ? 'Hide changes' : 'Show changes'}</button><button class="btn small" data-act="cmp-draft" data-i="${i}">Bring into a draft</button>` : ''}${!m.pair[i] ? `<button class="btn small" data-act="cmp-add" data-i="${i}">Add as a new chapter</button>` : ''}</div>
+      ${open ? `<div class="cmp-box"><div class="mg-bar"><span class="mg-nav"><button class="btn small" data-act="cmp-step" data-dir="-1" aria-label="Previous change">←</button><span class="mg-pos mono" id="cmp-pos" aria-live="polite"></span><button class="btn small" data-act="cmp-step" data-dir="1" aria-label="Next change">→</button></span><label class="check"><input type="checkbox" id="cmp-hide"${S.cmpHide ? ' checked' : ''}> Hide unchanged paragraphs</label></div>
+        <p class="hist-empty">Red is in the story, green in the ${other}.${other === 'file' ? ' Differences in quote and dash style alone aren’t counted.' : ''}</p>
+        <div class="hist-view mg-view cmp-view" id="cmp-view" tabindex="0" role="region" aria-label="Changes in ${esc(xt)}">${cmpViewHTML(pl, S.cmpHide)}</div></div>` : ''}
+    </div>`;
+  }).join('');
+  const only = mine.filter(c => !m.pair.includes(c.id));
+  const rv = other === 'backup' && S.rev && S.rev.pid === p.id && S.rev.cmp ? S.rev : null, sheets = rv ? rvSheetsHTML(rv) : '', added = rv ? rvAddedHTML(rv) : '';
+  return `<article class="sheet" data-panel="compare"><h2 class="vh">Compare versions</h2>${top}${src}
+    <h3 class="group">Chapters</h3><p class="stat-note">${esc(plural(m.chs.length, 'chapter'))} in the ${other}: ${esc([nChg && plural(nChg, 'with changes', 'with changes'), nSame && `${fmt(nSame)} the same`, m.chs.length - nChg - nSame && `${fmt(m.chs.length - nChg - nSame)} not in the story`].filter(Boolean).join(', '))}. Change a pairing with its menu. Bring into a draft opens Merge changes in that chapter, where you take or leave each change.</p>
+    <div class="cmp-list">${rows}</div>
+    ${only.length ? `<h3 class="group">Only in the story</h3><p class="stat-note">${only.map(c => esc(`${labels.get(c.id) || 'Chapter'}${c.title ? `: ${c.title}` : ''}`)).join(' · ')}</p>` : ''}
+    ${sheets ? `<h3 class="group">Sheets and notes</h3>${sheets}` : ''}${added ? `<h3 class="group">Only in the backup</h3>${added}` : ''}</article>`;
+}
+/* A backup: the same story pairs by its ids and also lists differing sheets; another story's backup pairs like a file */
+async function cmpBackup(data){
+  const p = project(); if (!p) return;
+  if (!data || data.format !== 'story-bible' || !Array.isArray(data.entries)) { toast('That file isn’t a Quire backup.'); return; }
+  const valid = data.entries.slice(0, 2e5).filter(x => x && typeof x === 'object' && (x.kind === 'project' || KINDS[x.kind]) && typeof x.id === 'string');
+  let pj = valid.find(x => x.kind === 'project' && x.id === p.id); const same = !!pj;
+  if (!pj) {
+    const ps = valid.filter(x => x.kind === 'project'); if (!ps.length) { toast('That backup holds no story.'); return; }
+    if (ps.length === 1) pj = ps[0];
+    else { const v = await askChoice({title: 'Which story?', html: `<p class="dlg-note">This backup holds ${plural(ps.length, 'story', 'stories')}, none of them “${esc(p.title || 'Untitled story')}” itself. Pick the one to compare with it.</p>`, choices: [...ps.slice(0, 8).map((x, i) => ({label: String(x.title || 'Untitled story').slice(0, 60), value: String(i), primary: !i})), {label: 'Cancel', value: null}]}); if (v == null) return; pj = ps[+v]; }
+  }
+  const when = data.exported || data.saved ? new Date(data.exported || data.saved).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'}) : '';
+  const chs = valid.filter(x => x.kind === 'chapter' && x.project === pj.id).map(x => migrate(JSON.parse(JSON.stringify(x)))).sort((a, b) => ((a.order ?? 1e9) - (b.order ?? 1e9)) || ((a.created || 0) - (b.created || 0)))
+    .map(e => { const html = sanitize(nlFix(e.body || '')); return {id: same ? e.id : null, raw: e, unit: e.unit || 'Chapter', title: e.title || '', html, words: countWords(htmlText(html))}; });
+  S.rev = null;
+  if (same) {
+    const rv = {by: 'the backup', who: 'Backup', pid: p.id, cmp: true, chapters: [], sheets: [], added: []};
+    for (const raw of valid) {
+      if (raw.kind !== 'chapter' && (raw.id === p.id || raw.project === p.id)) rvSheet(rv, S.entries.get(raw.id), migrate(JSON.parse(JSON.stringify(raw))));
+    }
+    S.rev = rv;
+  }
+  cmpStart(`Backup${when ? ` from ${when}` : ''}${same ? '' : `: ${pj.title || 'Untitled story'}`}`, chs, same ? 'backup' : 'loose');
+}
+async function cmpFile(file){
+  if (!file || !project()) return;
+  if (file.size > FILE_MAX) { toast(`That file is over ${FILE_MAX_LABEL}, more than Quire compares.`); return; }
+  const fn = file.name || '', name = fn.replace(/\.[^.]+$/, '') || 'the file';
+  let chs;
+  try {
+    if (/\.json$/i.test(fn)) {
+      let data = JSON.parse(await file.text());
+      if (data && data.format === QE_FORMAT) { const t = await openEncryptedBackup(data); if (t == null) return; data = JSON.parse(t); }
+      return cmpBackup(data);
+    }
+    if (/\.docx$/i.test(fn)) chs = (await readDocx(file)).chs;
+    else { const text = await file.text(); chs = /\.html?$/i.test(fn) || /^\s*<(!doctype|html|body|div|p)\b/i.test(text) ? cmpHTML(text) : cmpBare(parseImport(text, fn), fn); }
+  } catch (err) { if (err && err.code === 'big') toast('That file unpacks to more than Quire compares.'); else toast('That file couldn’t be read.'); return; }
+  cmpStart(name, chs, 'file');
+}
+async function cmpAdd(i){
+  const m = S.cmp, x = m && m.chs[i], p = project(); if (!x || !p || m.pair[i]) return;
+  const chs = manuscript(), order = chs.length ? Math.max(...chs.map(c => +c.order || 0)) + 1 : 0;
+  const body = sanitize(x.html), e = x.raw && m.src === 'backup' && !S.entries.has(x.raw.id) && !S.bin.has(x.raw.id) ? {...x.raw, project: p.id, order, body} : chNew(p, x.title, x.unit, body, order);
+  delete e.drafts; delete e.revBase; delete e.review;
+  await mapRichAsync(e, h => sanitize(h));
+  stage(e); m.pair[i] = e.id; m.plan[i] = null; computeBases(); renderIndex(); { const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; }
+  toast(`“${titleOf(e)}” added as a new chapter at the end.`, {label: 'Open', run: () => open(e.id)});
+}
+function cmpGo(chId){
+  const p = project(); if (!p) return;
+  if (S.cmp && S.cmp.pid === p.id) { S.cmp.from = chId || null; const i = chId ? S.cmp.pair.indexOf(chId) : -1; if (i >= 0) { S.cmp.open = i; S.cmp.cur = 0; } }
+  else { S.cmp = null; S.cmpFrom = chId || null; }
+  showPanel('compare');
+}
+const cmpBare = (chs, fn) => { if (!/\.(md|markdown)$/i.test(fn || '')) for (const c of chs) c.bare = 1; return chs; };
+function cmpText(text, html){
+  const t = String(text || '').trim();
+  if (!t && !html) { toast('Paste some text first.'); return; }
+  if (t.length > 5e7 || String(html || '').length > 5e7) { toast('That’s more text than Quire compares at once.'); return; }
+  try { cmpStart('Pasted text', html ? cmpHTML(html) : /^\s*<(p|div|em|strong|i|b|br|h\d)\b/i.test(t) && /<\/(p|div)>/i.test(t) ? cmpHTML(t) : cmpBare(parseImport(t, ''), ''), 'file') } catch { toast('That text couldn’t be read.'); }
+}
+desk.addEventListener('change', ev => {
+  const t = ev.target, m = S.cmp; if (!m || S.panel !== 'compare') return;
+  if (t.dataset && t.dataset.cmpPair !== undefined) {
+    const i = +t.dataset.cmpPair, v = t.value; if (!(i in m.chs)) return;
+    if (v) m.pair.forEach((x, j) => { if (x === v && j !== i) { m.pair[j] = ''; m.plan[j] = null; } });
+    m.pair[i] = v && S.entries.has(v) ? v : ''; m.plan[i] = null; if (m.open === i) m.open = -1;
+    const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; const sel = desk.querySelector(`[data-cmp-pair="${i}"]`); if (sel) sel.focus({preventScroll: true}); return;
+  }
+  if (t.id === 'cmp-hide') { S.cmpHide = t.checked; savePrefs(); const pl = cmpPlan(m.open), v = $('#cmp-view'); if (pl && v) { v.innerHTML = cmpViewHTML(pl, S.cmpHide); cmpPaint(true); } }
+});
+/* Pasting keeps the formatting the clipboard carries (italics from an AO3 page, for example) */
+desk.addEventListener('paste', ev => {
+  if (ev.target.id !== 'cmp-text' || !ev.clipboardData) return;
+  const html = ev.clipboardData.getData('text/html'), text = ev.clipboardData.getData('text/plain');
+  if (!html && !text) return; ev.preventDefault(); cmpText(text, html || null);
+});
 /* ---------- planning board: one free board per story (Story ▾ → Planning board). Idea cards and cards for the story's own entries,
    lines between them, pan and zoom, Arrange as tree on a click, an image for printing, and a list view for keyboards and screen readers.
    Stored with the story (p.board); the view (pan and zoom) is only kept for this visit. ---------- */
@@ -4719,6 +5009,67 @@ function relMapData(){
   return {order, pairs: [...pairs.values()], loose: cs.filter(c => !deg.has(c.id))};
 }
 const RM_W = 760;
+/* 3D view of the relationship map: the same characters and lines on a sphere you can turn, drawn as plain SVG with
+   Quire's own projection (no WebGL). Spots the writer drags are kept per story (p.relPos3, -1.5..1.5 on each axis);
+   the turn and zoom are only for this visit. Farther characters are drawn smaller, fainter and behind nearer ones. */
+const RM3_D = 3.2;
+/* the 3D map is drawn at the width it gets, so names stay readable on phones */
+const rm3Dims = () => { const W = Math.round(Math.max(300, Math.min(760, (desk.clientWidth || 800) - 48))); return S.rm3D = [W, Math.round(W * (W < 600 ? 1.05 : .82))]; };
+/* where characters start: spread evenly over a sphere in map order, then a few calm steps that pull related characters together */
+function rm3Home(order, pairs){
+  const n = order.length, P = order.map((id, i) => { const y = n < 2 ? 0 : 1 - 2 * i / (n - 1), r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });
+  const ix = new Map(order.map((id, i) => [id, i])), E = pairs.map(x => [ix.get(x.a), ix.get(x.b)]);
+  for (let t = 0; t < (n > 300 ? 0 : 80); t++) {
+    const F = P.map(() => [0, 0, 0]);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = [P[i][0] - P[j][0], P[i][1] - P[j][1], P[i][2] - P[j][2]], l = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] + 1e-3; for (let k = 0; k < 3; k++) { F[i][k] += d[k] / l * .03; F[j][k] -= d[k] / l * .03; } }
+    for (const [i, j] of E) for (let k = 0; k < 3; k++) { const d = P[j][k] - P[i][k]; F[i][k] += d * .03; F[j][k] -= d * .03; }
+    P.forEach((q, i) => { for (let k = 0; k < 3; k++) q[k] += F[i][k]; const l = Math.hypot(q[0], q[1], q[2]) || 1; for (let k = 0; k < 3; k++) q[k] /= l; });
+  }
+  return new Map(order.map((id, i) => [id, P[i]]));
+}
+const rm3View = () => S.rmView || (S.rmView = {yaw: -.5, pitch: .35, zoom: 1, px: 0, py: 0});
+function rm3Proj(p, order, pairs){
+  const v = rm3View(), key = order.join() + '|' + pairs.map(x => x.a + x.b).join();
+  if (!S.rm3c || S.rm3c.key !== key) S.rm3c = {key, home: rm3Home(order, pairs)};
+  const [W, H] = S.rm3D || rm3Dims(), own = p.relPos3 || {}, cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), R = Math.min(W, H) * .37 * v.zoom, out = new Map();
+  for (const id of order) { const [x, y, z] = own[id] || S.rm3c.home.get(id), x1 = x * cy + z * sy, z1 = z * cy - x * sy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, f = RM3_D / (RM3_D - Math.min(z2, 2));
+    out.set(id, {x: W / 2 + v.px + x1 * R * f, y: H / 2 + v.py - y2 * R * f, z: z2, f}); }
+  return S.rm3P = out;
+}
+function rm3SVG(p){
+  const {order, pairs} = relMapData(), name = id => titleOf(S.entries.get(id)), pos = rm3Proj(p, order, pairs), sel = order.includes(S.rmSel) ? S.rmSel : null, items = [];
+  const cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, hasText = a => a.some(Boolean), fade = z => Math.max(.25, Math.min(1, .3 + .7 * (z + 1) / 2)).toFixed(2), F = v => v.toFixed(1);
+  for (const x of pairs) {
+    const A = pos.get(x.a), B = pos.get(x.b), both = x.ab.length && x.ba.length, desc = hasText(x.ab) || hasText(x.ba), on = sel && (x.a === sel || x.b === sel);
+    let arrow = ''; if (!both) { const [s, t] = x.ab.length ? [A, B] : [B, A], L = Math.hypot(t.x - s.x, t.y - s.y) || 1, ux = (t.x - s.x) / L, uy = (t.y - s.y) / L, ex = t.x - ux * (9 * t.f + 6), ey = t.y - uy * (9 * t.f + 6); arrow = `<path class="rm-arrow" d="M${F(ex - ux * 9 - uy * 5)},${F(ey - uy * 9 + ux * 5)}L${F(ex)},${F(ey)}L${F(ex - ux * 9 + uy * 5)},${F(ey - uy * 9 - ux * 5)}"/>`; }
+    let label = ''; if (on) { const mine = x.a === sel ? x.ab : x.ba, t = mine.length ? mine.filter(Boolean).join(', ') || 'no description' : 'not written'; label = `<text x="${F((A.x + B.x) / 2)}" y="${F((A.y + B.y) / 2 - 6)}"${mine.length && hasText(mine) ? '' : ' class="none"'}>${esc(cut(t, 40))}</text>`; }
+    const tip = `${name(x.a)} → ${name(x.b)}: ${x.ab.length ? x.ab.filter(Boolean).join(', ') || 'no description' : 'not written'}\n${name(x.b)} → ${name(x.a)}: ${x.ba.length ? x.ba.filter(Boolean).join(', ') || 'no description' : 'not written'}`;
+    items.push([on ? 9 : (A.z + B.z) / 2 - .01, `<g class="rm-l${both ? '' : ' one'}${desc ? '' : ' nodesc'}${sel ? (on ? ' on' : ' dim') : ''}" style="--d:${fade((A.z + B.z) / 2)}"><title>${esc(tip)}</title>${(() => { const L = Math.hypot(B.x - A.x, B.y - A.y) || 1, ux = (B.x - A.x) / L, uy = (B.y - A.y) / L; return `<line x1="${F(A.x + ux * 9 * A.f)}" y1="${F(A.y + uy * 9 * A.f)}" x2="${F(B.x - ux * 9 * B.f)}" y2="${F(B.y - uy * 9 * B.f)}"/>`; })()}${arrow}</g>`]);
+    if (label) items.push([11, `<g class="rm-l on">${label}</g>`]);   /* descriptions above every line */
+  }
+  for (const id of order) {
+    const c = pos.get(id), r = 9 * c.f, near = sel && pairs.some(x => (x.a === sel && x.b === id) || (x.b === sel && x.a === id));
+    items.push([id === sel ? 10 : c.z, `<g class="rm-n${id === sel ? ' sel' : sel && !near ? ' dim' : ''}" style="--d:${fade(c.z)};font-size:${Math.max(10, Math.min(17, 13 * c.f)).toFixed(1)}px"><circle data-rm="${esc(id)}" cx="${F(c.x)}" cy="${F(c.y)}" r="${F(r)}" tabindex="0" role="button" aria-pressed="${id === sel}" aria-label="${esc(name(id))}: show their relationships (arrow keys move the dot)"><title>${esc(name(id))}: click to show their relationships, drag to move</title></circle><circle class="rm-hit" data-rm="${esc(id)}" cx="${F(c.x)}" cy="${F(c.y)}" r="${F(r + 8)}"/><text class="rm-name" data-act="open" data-open="${esc(id)}" ${c.x > (S.rm3D || rm3Dims())[0] * .62 ? `x="${F(c.x - r - 5)}" text-anchor="end"` : `x="${F(c.x + r + 5)}"`} y="${F(c.y + 4)}" tabindex="0" role="link"><title>Open ${esc(name(id))}’s sheet</title>${esc(cut(name(id), 26))}</text></g>`]);
+  }
+  return items.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+}
+/* a dragged character keeps its depth in the view and follows the pointer across it */
+function rm3Move(p, id, sx, sy){
+  const c = S.rm3P && S.rm3P.get(id); if (!c) return;
+  const v = rm3View(), [W, H] = S.rm3D || rm3Dims(), R = Math.min(W, H) * .37 * v.zoom * c.f, x1 = (sx - W / 2 - v.px) / R, y2 = -(sy - H / 2 - v.py) / R, z2 = c.z;
+  const cy = Math.cos(v.yaw), syw = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), y = y2 * cp + z2 * sp, z1 = -y2 * sp + z2 * cp, cl = n => Math.round(Math.max(-1.5, Math.min(1.5, n)) * 1000) / 1000;
+  p.relPos3 = Object.assign({}, p.relPos3 || {}); p.relPos3[id] = [cl(x1 * cy - z1 * syw), cl(y), cl(x1 * syw + z1 * cy)];
+}
+function rm3Turn(dyaw, dpitch){ const v = rm3View(); v.yaw = (v.yaw + dyaw) % (2 * Math.PI); v.pitch = Math.max(-1.45, Math.min(1.45, v.pitch + dpitch)); }
+function rm3Zoom(k){ const v = rm3View(); v.zoom = Math.max(.4, Math.min(4, v.zoom * k)); }
+const rmCalm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rm3Spin(on){
+  S.rmSpin = !!on && !rmCalm(); const b = $('[data-act=rm-spin]'); if (b) b.setAttribute('aria-pressed', S.rmSpin);
+  if (!S.rmSpin) return;
+  let last = 0; const step = t => { if (!S.rmSpin || !S.rm3 || !$('#rmSvg') || document.hidden) { S.rmSpin = false; const b2 = $('[data-act=rm-spin]'); if (b2) b2.setAttribute('aria-pressed', 'false'); return; }
+    if (last) rm3Turn(Math.min(50, t - last) * .00025, 0); last = t; rmDraw(); requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
 const rmH = n => n > 8 ? 620 : 520;
 /* where each dot sits: the writer's own spot (p.relPos, from dragging), else on a circle */
 function rmPos(p, order){
@@ -4726,6 +5077,7 @@ function rmPos(p, order){
   return new Map(order.map((id, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, o = own[id]; return [id, o ? [o[0], o[1], Math.atan2(o[1] - cy, o[0] - cx)] : [cx + R * Math.cos(a), cy + R * Math.sin(a), a]]; }));
 }
 function rmSVG(p){
+  if (S.rm3) return rm3SVG(p);
   const {order, pairs} = relMapData(), n = order.length, name = id => titleOf(S.entries.get(id)), pos = rmPos(p, order), sel = order.includes(S.rmSel) ? S.rmSel : null;
   const cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, hasText = a => a.some(Boolean);
   const lines = pairs.map(x => { const [x1, y1] = pos.get(x.a), [x2, y2] = pos.get(x.b), both = x.ab.length && x.ba.length, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
@@ -4756,34 +5108,54 @@ function relMapHTML(p){
   if (!order.includes(S.rmSel)) S.rmSel = null;
   const listRows = order.map(id => { const out = pairs.filter(x => x.a === id || x.b === id); return `<div class="rm-row"><button class="chip" data-act="open" data-open="${esc(id)}">${esc(name(id))}</button><ul>${out.map(x => { const o = x.a === id ? x.b : x.a, mine = x.a === id ? x.ab : x.ba, theirs = x.a === id ? x.ba : x.ab; return `<li><b>${esc(name(o))}</b>${mine.length ? `: ${esc(mine.filter(Boolean).join(', ') || 'no description yet')}` : ` <span class="muted">(only on ${esc(name(o))}’s sheet${theirs.filter(Boolean).length ? `: “${esc(theirs.filter(Boolean).join(', '))}”` : ''})</span>`}</li>`; }).join('')}</ul></div>`; }).join('');
   return `<article class="sheet relmap" aria-label="Relationship map">${top}
-    <p class="hint">Built from the Relationships on each character sheet. Solid line: both sheets describe it. Dashed with an arrow: only one sheet has it, and the arrow points to the character it describes. Dotted and faint: no description written yet. Click a dot to see that character’s relationships as their sheet describes them; drag a dot to move it. Click a name to open the sheet.</p>
-    <div class="rm-tools">${p.relPos ? '<button class="btn small ghost" data-act="rm-circle">Arrange in a circle</button>' : ''}</div>
-    <div class="rm-wrap"><svg class="rm" id="rmSvg" viewBox="0 0 ${RM_W} ${rmH(n)}" role="group" aria-label="Relationship map of ${plural(n, 'character')}; the same relationships are listed below">${rmSVG(p)}</svg></div>
+    <p class="hint">Built from the Relationships on each character sheet. Solid line: both sheets describe it. Dashed with an arrow: only one sheet has it, and the arrow points to the character it describes. Dotted and faint: no description written yet. Click a dot to see that character’s relationships as their sheet describes them; drag a dot to move it. Click a name to open the sheet.${S.rm3 ? ' In 3D, drag the background to turn the map (Shift-drag moves it), pinch or use + and − to zoom; nearer characters are larger.' : ''}</p>
+    <div class="rm-tools"><span class="seg-toggle" role="group" aria-label="Map view"><button data-act="rm-mode" data-v="flat" aria-pressed="${!S.rm3}">Flat</button><button data-act="rm-mode" data-v="3d" aria-pressed="${!!S.rm3}">3D</button></span>${S.rm3 ? `<button class="btn small ghost" data-act="rm-zoom" data-k="0.8" aria-label="Zoom out">−</button><button class="btn small ghost" data-act="rm-zoom" data-k="1.25" aria-label="Zoom in">+</button><button class="btn small ghost" data-act="rm-view">Front view</button>${rmCalm() ? '' : `<button class="btn small ghost" data-act="rm-spin" aria-pressed="${!!S.rmSpin}">Turn slowly</button>`}${p.relPos3 ? '<button class="btn small ghost" data-act="rm-sphere">Arrange on a sphere</button>' : ''}` : p.relPos ? '<button class="btn small ghost" data-act="rm-circle">Arrange in a circle</button>' : ''}</div>
+    <div class="rm-wrap"><svg class="rm${S.rm3 ? ' rm3' : ''}" id="rmSvg" viewBox="0 0 ${S.rm3 ? rm3Dims().join(' ') : `${RM_W} ${rmH(n)}`}"${S.rm3 ? ' tabindex="0"' : ''} role="group" aria-label="Relationship map of ${plural(n, 'character')}${S.rm3 ? ' in 3D; arrow keys turn it, + and − zoom' : ''}; the same relationships are listed below">${rmSVG(p)}</svg></div>
     <div id="rmSel">${rmSelHTML()}</div>
     <h3 class="group">As a list</h3><div class="rm-list">${listRows}</div>
     ${loose.length ? `<p class="hint">Not connected yet: ${loose.map(c => `<button class="link-btn" data-act="open" data-open="${esc(c.id)}">${esc(titleOf(c))}</button>`).join(', ')}.</p>` : ''}
   </article>`;
 }
-function rmDraw(){ const p = project(), svg = $('#rmSvg'); if (!p || !svg) return; svg.innerHTML = rmSVG(p); const s = $('#rmSel'); if (s) s.innerHTML = rmSelHTML(); }
+function rmDraw(){ const p = project(), svg = $('#rmSvg'); if (!p || !svg) return; svg.innerHTML = rmSVG(p); const s = $('#rmSel'), h = s && rmSelHTML(); if (s && s._h !== h) { s.innerHTML = h; s._h = h; } }
 function rmPick(id){ S.rmSel = S.rmSel === id ? null : id; rmDraw(); const c = $(`#rmSvg circle[tabindex][data-rm="${CSS.escape(id)}"]`); if (c) c.focus({preventScroll: true}); }
 function rmMove(p, id, x, y){ const H = rmH(relMapData().order.length); p.relPos = Object.assign({}, p.relPos || {}); p.relPos[id] = [Math.round(Math.max(20, Math.min(RM_W - 20, x))), Math.round(Math.max(20, Math.min(H - 20, y)))]; }
+const rmFrame = () => { if (!S.rmRaf) S.rmRaf = requestAnimationFrame(() => { S.rmRaf = 0; rmDraw(); }); };
 desk.addEventListener('pointerdown', ev => {
-  const c = ev.target.closest && ev.target.closest('#rmSvg [data-rm]'); if (!c || ev.button > 0) return; ev.preventDefault();
-  const svg = $('#rmSvg'), m = svg.getScreenCTM(); if (!m) return; S.rmDrag = {id: c.dataset.rm, sx: ev.clientX, sy: ev.clientY, inv: m.inverse(), svg};
+  const svg = ev.target.closest && ev.target.closest('#rmSvg'); if (!svg || ev.button > 0 || ev.target.closest('.rm-name')) return;
+  const c = ev.target.closest('[data-rm]'), m = svg.getScreenCTM(); if (!m) return;
+  if (S.rm3) { rm3Spin(false); if (ev.isPrimary || !S.rmPts) S.rmPts = new Map(); S.rmPts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (S.rmPts.size === 2) { const [a, b] = [...S.rmPts.values()]; S.rmDrag = {pinch: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1}; ev.preventDefault(); return; } }
+  if (!c && !S.rm3) return; ev.preventDefault();
+  S.rmDrag = c ? {id: c.dataset.rm, sx: ev.clientX, sy: ev.clientY, inv: m.inverse()} : {turn: 1, pan: ev.shiftKey, sx: ev.clientX, sy: ev.clientY, lx: ev.clientX, ly: ev.clientY, k: m.a || 1};
 });
 desk.addEventListener('pointermove', ev => {
-  const d = S.rmDrag; if (!d) return; if (!d.moved && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 5) return; d.moved = true;
-  const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(d.inv), p = project(); if (!p) return; rmMove(p, d.id, pt.x, pt.y); rmDraw();
+  const d = S.rmDrag; if (!d) return;
+  if (S.rmPts && S.rmPts.has(ev.pointerId)) S.rmPts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (d.pinch) { const [a, b] = [...S.rmPts.values()]; if (!a || !b) return; const l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; rm3Zoom(l / d.pinch); d.pinch = l; return rmFrame(); }
+  if (!d.moved && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 5) return; d.moved = true;
+  if (d.turn) { const dx = ev.clientX - d.lx, dy = ev.clientY - d.ly; d.lx = ev.clientX; d.ly = ev.clientY;
+    if (d.pan) { const v = rm3View(); v.px += dx / d.k; v.py += dy / d.k; } else rm3Turn(dx * .008, dy * .008); return rmFrame(); }
+  const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(d.inv), p = project(); if (!p) return; (S.rm3 ? rm3Move : rmMove)(p, d.id, pt.x, pt.y); rmFrame();
 });
-desk.addEventListener('pointerup', () => { const d = S.rmDrag; if (!d) return; S.rmDrag = null; const p = project(); if (!p) return; if (d.moved) { touch(p); const t = $('.rm-tools'); if (t && !t.children.length) t.innerHTML = '<button class="btn small ghost" data-act="rm-circle">Arrange in a circle</button>'; } else rmPick(d.id); });
-desk.addEventListener('pointercancel', () => { S.rmDrag = null; });
+desk.addEventListener('pointerup', ev => {
+  if (S.rmPts) S.rmPts.delete(ev.pointerId);
+  const d = S.rmDrag; if (!d) return; S.rmDrag = null; if (d.pinch || d.turn) return; const p = project(); if (!p) return;
+  if (!d.moved) return rmPick(d.id);
+  touch(p); const t = $('.rm-tools');
+  if (t && !t.querySelector(S.rm3 ? '[data-act=rm-sphere]' : '[data-act=rm-circle]')) t.insertAdjacentHTML('beforeend', S.rm3 ? '<button class="btn small ghost" data-act="rm-sphere">Arrange on a sphere</button>' : '<button class="btn small ghost" data-act="rm-circle">Arrange in a circle</button>');
+});
+desk.addEventListener('pointercancel', ev => { if (S.rmPts) S.rmPts.delete(ev.pointerId); S.rmDrag = null; });
 desk.addEventListener('keydown', ev => {
+  if (S.rm3 && ev.target.id === 'rmSvg') {
+    const t = {ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12]}[ev.key], z = {'+': 1.25, '=': 1.25, '-': .8}[ev.key];
+    if (t || z || ev.key === '0') { ev.preventDefault(); rm3Spin(false); if (t) rm3Turn(...t); else if (z) rm3Zoom(z); else S.rmView = null; rmDraw(); return; }
+  }
   const c = ev.target.closest && ev.target.closest('#rmSvg circle[data-rm]'); if (!c) { if (ev.key === 'Escape' && S.rmSel && $('#rmSvg')) { S.rmSel = null; rmDraw(); } return; }
   const id = c.dataset.rm, p = project(); if (!p) return;
   if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); rmPick(id); return; }
   if (ev.key === 'Escape') { S.rmSel = null; rmDraw(); return; }
   const st = ev.shiftKey ? 40 : 8, mv = {ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st]}[ev.key]; if (!mv || ev.altKey) return;
-  ev.preventDefault(); const xy = +c.getAttribute('cx'), yy = +c.getAttribute('cy'); rmMove(p, id, xy + mv[0], yy + mv[1]); rmDraw(); clearTimeout(S.rmKT); S.rmKT = setTimeout(() => touch(p), 500);
+  ev.preventDefault(); const xy = +c.getAttribute('cx'), yy = +c.getAttribute('cy'); (S.rm3 ? rm3Move : rmMove)(p, id, xy + mv[0], yy + mv[1]); rmDraw(); clearTimeout(S.rmKT); S.rmKT = setTimeout(() => touch(p), 500);
   const again = $(`#rmSvg circle[tabindex][data-rm="${CSS.escape(id)}"]`); if (again) again.focus({preventScroll: true});
 });
 /* ---------- read-through: the manuscript as one read-only text; comments land in their chapters ---------- */
@@ -5199,11 +5571,13 @@ async function restore(file){
   const clash = valid.filter(raw => typeof raw.id === 'string' && S.entries.has(raw.id));
   let keepNewer = true;
   if (clash.length) {
+    const cmpPid = (clash.map(x => x.kind === 'project' ? x.id : x.project).find(id => { const e = S.entries.get(id); return e && e.kind === 'project'; })) || null;
     const newerHere = clash.filter(raw => (S.entries.get(raw.id).updated || 0) > (raw.updated || 0)).length;
     const when = data.exported || data.saved ? new Date(data.exported || data.saved).toLocaleString(undefined, {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '';
-    const pick = await askChoice({title: 'Restore this backup?', html: `<p>The backup${when ? ` from <b>${esc(when)}</b>` : ''} holds ${plural(valid.length, 'entry', 'entries')}. ${clash.length === valid.length ? (valid.length === 1 ? 'It already exists' : `All ${valid.length} already exist`) + ' in this notebook' : `${plural(valid.length - clash.length, 'is', 'are')} new here, and ${plural(clash.length, 'already exists', 'already exist')} in this notebook`}.</p>${newerHere ? `<p><b>${plural(newerHere, 'entry was', 'entries were')} changed here after the backup was made.</b> Keeping the newer versions protects that work.</p>` : ''}`,
-      choices: [{label: 'Restore, keep newer versions', value: 'keep', primary: true}, {label: 'Replace with the backup', value: 'replace'}, {label: 'Cancel', value: null}]});
+    const pick = await askChoice({title: 'Restore this backup?', html: `<p>The backup${when ? ` from <b>${esc(when)}</b>` : ''} holds ${plural(valid.length, 'entry', 'entries')}. ${clash.length === valid.length ? (valid.length === 1 ? 'It already exists' : `All ${valid.length} already exist`) + ' in this notebook' : `${plural(valid.length - clash.length, 'is', 'are')} new here, and ${plural(clash.length, 'already exists', 'already exist')} in this notebook`}.</p>${newerHere ? `<p><b>${plural(newerHere, 'entry was', 'entries were')} changed here after the backup was made.</b> Keeping the newer versions protects that work.</p>` : ''}${cmpPid ? '<p class="dlg-note">Compare first shows every difference with your story, chapter by chapter, before anything changes.</p>' : ''}`,
+      choices: [{label: 'Restore, keep newer versions', value: 'keep', primary: true}, {label: 'Replace with the backup', value: 'replace'}, ...(cmpPid ? [{label: 'Compare first', value: 'cmp'}] : []), {label: 'Cancel', value: null}]});
     if (!pick) return;
+    if (pick === 'cmp') { S.projectId = cmpPid; S.openId = null; savePrefs(); renderAll(); return cmpBackup(data); }
     keepNewer = pick === 'keep';
   }
   
@@ -5937,7 +6311,7 @@ const OPENERS = /[\s([{—–\-\/«‹„‚“‘"']/;
 function smartTarget(t){
   if (!t || !t.closest) return null;
   if (t.closest('.rte-body')) return t.closest('.rte-body');
-  if (t.tagName === 'TEXTAREA' && !t.dataset.imp && t.id !== 'rte-embed') return t;
+  if (t.tagName === 'TEXTAREA' && !t.dataset.imp && t.id !== 'rte-embed' && t.id !== 'cmp-text') return t;
   if (t.tagName === 'INPUT' && t.classList.contains('title-input')) return t;
   return null;
 }
@@ -7163,7 +7537,7 @@ async function wwEdit(first){
 }
 
 /* ---------- help and info ---------- */
-const QUIRE_VERSION = '1.7', QUIRE_DATE = '2026-11-07';
+const QUIRE_VERSION = '1.9', QUIRE_DATE = '2026-12-16';
 function helpFacts(){
   const all = [...S.entries.values()], count = k => all.filter(e => e.kind === k).length;
   const where = S.mode === 'file' ? ({idb:'This browser’s storage for this file, plus the file itself when you use Save file', ls:'This browser’s local storage for this file, plus the file itself when you use Save file', mem:'Only this open tab. The browser won’t keep notes for this file, so use Save file before closing'})[store.kind] || 'This browser'
@@ -7239,6 +7613,7 @@ function helpHTML(){
       <li><b>Going back:</b> after following a link, a tag, a chip or a search result, <b>← Back to …</b> above the page returns to where you were, at the same spot. Every page you open counts, so Back always means “the page before”; press it again to go further back. <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd> step back and forward, and in a downloaded Quire so do the browser’s Back and Forward buttons and the back swipe on phones.</li>
       <li><b>Planning board</b> (Story ▾ → Planning board): one free board per story, with idea cards and cards for chapters, characters, places, notes and story arcs. On an idea card, Enter finishes and Shift+Enter starts a new line. Drag cards anywhere; drag from a card’s ● to another card to connect them (on a phone: tap ●, then the card); click a line to label or remove it. A selected card shows its buttons: Open, Edit, Make a chapter or note, Remove (the entry stays). Drag the background to look around; pinch or Ctrl and scroll to zoom; Fit shows everything. <b>Arrange as tree</b> lays the cards out along their lines from the selected card, with Undo. <b>Relationship lines</b> draws the Relationships between character cards, and <b>Add the related characters</b> brings in the ones still missing. <b>List</b> shows everything as an editable list, <b>Save as image</b> makes a picture. Arrow keys move the selected card.</li>
       <li><b>Relationship map</b> (Story ▾, or the button under a character’s Relationships): the characters and their Relationships rows as a picture. Drag the dots where you like (arrow keys work too; Arrange in a circle starts over). Select a dot to light up that character’s lines, labeled with what their own sheet says; click a name to open the sheet. A dashed line with an arrow means only one sheet has the row; a faint dotted one, that no row describes it yet. Both sides are listed below the map.</li>
+      <li><b>3D</b> (the Flat / 3D switch on the relationship map; Quire remembers it): the same characters and lines spread on a sphere. Drag the background to turn it, Shift-drag to move it, pinch or use − and + to zoom; with the map selected, the arrow keys turn it, + and − zoom and 0 is the front view. Nearer characters are larger and stronger, farther ones smaller and fainter. Drag a character to put it somewhere else (it keeps its depth); Arrange on a sphere starts over. Turn slowly spins the map until you touch it (not offered when your system asks for less motion). The flat map keeps its own layout.</li>
       <li><b>Order:</b> each list has an order switch (chapters 1–9, characters and places A–Z, notes Recent). Choose Custom, then drag the ⋮⋮ handles, or click one and use ↑ ↓. Undo appears after each move.</li>
       <li><b>Several chapters at once:</b> press <b>Select</b> on the chapter list or the Chapters page, tick chapters (Shift-click ticks a range), then set their status or type, add or remove a tag, give them a time, or move them to the trash, all with Undo. With Order set to Custom, dragging one ticked chapter moves all of them together. In the sidebar, the New button, status strip and order switch stay put while the list scrolls.</li>
       <li><b>Sidebar categories</b> (Options → Layout → Sidebar categories…): hide the categories a story doesn’t need right now, like Story arcs or Notes, to leave more room for the list. Each story remembers its own choice; Go to (Ctrl+K), Search and links still reach everything, and a hidden category shows while one of its entries is open. <b>Compact</b> puts the categories in two columns.</li>
@@ -7257,10 +7632,12 @@ function helpHTML(){
       <tr><td><b>Back up</b><br><span class="muted">Options → Saving and backups</span></td><td>A <code>.json</code> file of one story or all, with images and history.</td><td>Keep extra copies elsewhere, or move stories into another Quire with Restore.</td></tr>
       <tr><td><b>Export</b><br><span class="muted">Options → Export</span></td><td>The manuscript as a Word manuscript, a Word document, an e-book (EPUB), a web page, Markdown or text; sheets and notes as Markdown; print or PDF.</td><td>Read, share or submit. Quire can’t read exports back in.</td></tr>
       <tr><td><b>Share on AO3</b><br><span class="muted">under a chapter, after Options → Export → AO3 sharing</span></td><td>The chapter as AO3-ready HTML on the clipboard, and the right AO3 page in a new tab: new work, new chapter, or this chapter’s edit page once you’ve pasted its link.</td><td>Post or update on AO3 by pasting. Quire never connects to AO3 and marks chapters changed since their last copy as “AO3 behind”.</td></tr>
+      <tr><td><b>Compare versions</b><br><span class="muted">Story ▾, or a chapter’s Version history</span></td><td>Every difference between this story and an AO3 download or saved AO3 page, a Word, text or Markdown file, pasted text, or a Quire backup.</td><td>Catch edits made elsewhere, such as straight on AO3, and take the ones you want.</td></tr>
       <tr><td><b>Import chapters</b><br><span class="muted">Story ▾</span></td><td>New chapters from a Word document (.docx), a .txt or .md file, or pasted text.</td><td>Bring writing in. It only adds chapters.</td></tr>
     </tbody></table>
     <ul>
-      <li><b>Restoring</b> a backup asks before touching entries that already exist, and by default keeps whichever version is newer. An entry restored from a backup leaves the trash.</li>
+      <li><b>Restoring</b> a backup asks before touching entries that already exist, and by default keeps whichever version is newer. <b>Compare first</b> opens Compare versions with the backup instead, so you see every difference before anything changes. An entry restored from a backup leaves the trash.</li>
+      <li><b>Compare versions</b> (Story ▾, or Compare versions… in a chapter’s Version history): choose a file or paste text. Quire splits it into chapters and pairs each with one of yours, by title or by the words they share; change any pairing with its menu. Each pair shows Same or how many changes it has. <b>Show changes</b> marks them in the text (red is in your story, green in the other version), with ← → to step through them and a switch to hide unchanged paragraphs. <b>Bring into a draft</b> opens Merge changes in that chapter, to take or leave each change; <b>Add as a new chapter</b> takes a chapter you don’t have. For AO3 pages Quire reads only the chapter text (no summaries or notes); text from outside Quire is compared without your marks, links, images and videos, its quotes and dashes are matched to your typing settings, and differences in quote or dash style alone aren’t counted. A plain text file has no formatting, so formatting isn’t compared for it. A backup of this story pairs by chapter and also lists differing sheets and notes, and what’s only in the backup, to take or add. Compare versions works on each chapter’s main text, not its drafts.</li>
       <li><b>Review rounds:</b> Options → Saving and backups → <b>Send for review…</b> makes a review copy of the story: a backup without drafts or history. Your reviewer opens it in their own Quire with Restore from a backup, edits and comments, and sends back a backup of the story. <b>Bring in a review…</b> (or restoring that file) never replaces your text: each changed chapter gets a draft named after the reviewer, to merge change by change, with their comments; changed sheets and notes are shown side by side to take or leave, and new entries can be added. A Word file with tracked changes and comments works too: Quire takes the changes as accepted in a draft and matches chapters by their titles.</li>
       <li><b>The trash</b> (Story ▾ → Trash): deleted chapters, sheets, notes, story arcs and whole stories wait here for 30 days, then they’re deleted for good. Right after deleting, Undo on the message brings it straight back. Restoring from the trash brings back an entry as it was, with its places in viewpoints, casts, arcs, links and speaker marks. Trashed entries stay in the notebook${S.mode === 'file' ? ' and the saved file' : ''} (encrypted along with it, if you use encryption) but are left out of backups, exports and search. To get rid of something now, use Delete for good, or Empty the trash.</li>
       <li><b>Encrypted backups</b> (Options → Encryption → Encrypt backups): each backup asks for a password and is saved as <code>…-encrypted.json</code>. Restoring asks for the same password.</li>
@@ -7366,7 +7743,7 @@ function helpHTML(){
     <h3 id="help-built">How it’s built</h3>
     <ul>
       <li><b>Made with the help of Claude</b>, Anthropic’s AI assistant.</li>
-      <li><b>One file</b> of about 1,058 KB: page, styles and program, with no frameworks, libraries or build step.</li>
+      <li><b>One file</b> of about 1,100 KB: page, styles and program, with no frameworks, libraries or build step.</li>
       <li><b>Data</b> are plain JSON entries in a <code>&lt;script type="application/json"&gt;</code> block inside the file (format version 2; older notebooks upgrade on opening). Browser storage uses IndexedDB, then local storage, then memory.</li>
       <li><b>The editor</b> is the browser’s own rich-text editing. Everything pasted or loaded passes a strict filter that keeps only basic formatting, links, images and media links.</li>
       <li><b>Encryption</b> uses the browser’s own Web Crypto: AES-256-GCM with a key derived from the password by PBKDF2-SHA-256 with 600,000 rounds and a random salt, and a fresh random IV for every save. The settings are authenticated with the data, so a changed or damaged file is refused rather than misread.</li>
@@ -7884,6 +8261,7 @@ function impPreviewHTML(chs, total, p){
     <div class="imp-row" style="margin-top:12px"><button class="btn primary" data-act="imp-go">Add ${plural(chs.length, 'chapter')} to “${esc(p.title || 'Untitled story')}”</button><span class="stat-note">They go after your existing chapters, with status “First draft”.</span></div>`;
 }
 function impRefresh(){ const p = project(), box = $('#imp-preview'); if (!p || !box) return; const chs = impChs(); box.innerHTML = impPreviewHTML(chs, chs.reduce((a, c) => a + c.words, 0), p); }
+const chNew = (p, title, unit, body, order) => ({id: newId(), kind: 'chapter', project: p.id, title, unit: UNITS.includes(unit) ? unit : 'Chapter', status: 'First draft', order, povs: [], chars: [], places: [], beats: [], tension: '', body, created: Date.now(), tags: []});
 async function impGo(){
   const p = project(); if (!p) return;
   const chs = impChs(); if (!chs.length) return;
@@ -7891,7 +8269,7 @@ async function impGo(){
   const existing = manuscript(); let order = existing.length ? Math.max(...existing.map(c => +c.order || 0)) + 1 : 0;
   let first = null;
   for (const c of chs) {
-    const e = {id:newId(), kind:'chapter', project:p.id, title:c.title, unit:UNITS.includes(c.unit) ? c.unit : 'Chapter', status:'First draft', order:order++, povs:[], chars:[], places:[], beats:[], tension:'', body:c.html, created:Date.now(), tags:[]};
+    const e = chNew(p, c.title, c.unit, c.html, order++);
     stage(e); if (!first) first = e;
   }
   S.imp = {text:'', name:''};
@@ -8293,7 +8671,7 @@ function histRender(){
   const box = $('#histpanel'), hp = S.hp; if (!box || !hp) return;
   const h = S.H[hp.tk], n = hp.items.length;
   if (!n) {
-    box.innerHTML = `<div class="hist"><div class="hist-head"><b>${histTitle(hp.tk)}</b><button class="btn small ghost" data-act="hist-close">Close</button></div><p class="hist-empty">${S.histPause === 'off' ? 'Snapshots are turned off in Options → Chapter history.' : 'No versions yet. Quire takes a snapshot whenever you pause writing in this chapter, and when you leave it.'}</p></div>`;
+    box.innerHTML = `<div class="hist"><div class="hist-head"><b>${histTitle(hp.tk)}</b><button class="btn small ghost" data-act="hist-close">Close</button></div><p class="hist-empty">${S.histPause === 'off' ? 'Snapshots are turned off in Options → Chapter history.' : 'No versions yet. Quire takes a snapshot whenever you pause writing in this chapter, and when you leave it.'}</p>${tlSplit(hp.tk).dr ? '' : '<div class="hist-actions"><button class="btn small ghost" data-act="cmp-from">Compare versions…</button></div>'}</div>`;
     return;
   }
   const playing = !!hp.timer, named = histNamed(hp);
@@ -8308,7 +8686,7 @@ function histRender(){
     <div class="hist-meta" id="hist-meta"></div>
     <div class="hist-cmp-row"><label class="check"><input type="checkbox" id="hist-diff"${hp.diff ? ' checked' : ''}> Show changes</label>${(() => { const c = S.entries.get(hp.ch), ms = tlSplit(hp.tk).dr ? [] : msOf(S.entries.get(c && c.project)).filter(m => hp.items.some(x => x.t === m.chs[hp.ch])); return ms.length ? `<label class="hist-cmp-l">from <select id="hist-cmp" aria-label="Compare with"><option value="">the version before</option>${ms.map(m => `<option value="${m.chs[hp.ch]}"${hp.cmpT === m.chs[hp.ch] ? ' selected' : ''}>the milestone “${esc(m.n)}”</option>`).join('')}</select></label>` : '<span class="muted">from the version before</span>'; })()}</div>
     <div class="hist-view" id="hist-view" tabindex="0" role="region" aria-label="Text of this version"></div>
-    <div class="hist-actions"><button class="btn small" data-act="hist-restore">Restore this version</button><button class="btn small ghost" data-act="hist-copy">Copy its text</button><button class="btn small ghost" data-act="hist-trim">Trim…</button><button class="btn small ghost" data-act="hist-name" id="hist-name"></button></div>
+    <div class="hist-actions"><button class="btn small" data-act="hist-restore">Restore this version</button><button class="btn small ghost" data-act="hist-copy">Copy its text</button><button class="btn small ghost" data-act="hist-trim">Trim…</button><button class="btn small ghost" data-act="hist-name" id="hist-name"></button>${tlSplit(hp.tk).dr ? '' : '<button class="btn small ghost" data-act="cmp-from">Compare versions…</button>'}</div>
   </div>`;
   if (hp.speed) $('#hist-speed').value = hp.speed;
   $('#hist-slider').addEventListener('input', e => { hp.idx = +e.target.value; histShow(); });
@@ -8710,8 +9088,9 @@ function mgPaint(scroll){
     : `<button class="btn small${on('y')}" data-act="mg-set" data-v="y"${pr('y')}>Accept</button><button class="btn small${on('n')}" data-act="mg-set" data-v="n"${pr('n')}>Reject</button>`);
   const acc = P.chg.filter(x => x.k !== 'c' && x.s === 'y').length, rej = P.chg.filter(x => x.k !== 'c' && x.s === 'n').length, open = P.chg.filter(x => !x.s).length, cl = P.chg.filter(x => x.k === 'c' && x.s).length;
   const sum = $('#mg-sum'); if (sum) sum.textContent = [`${fmt(acc)} accepted`, rej ? `${fmt(rej)} rejected` : '', cl ? `${plural(cl, 'clash', 'clashes')} decided` : '', open ? `${fmt(open)} still open` : ''].filter(Boolean).join(' · ');
-  if (scroll) { const el = $(`#mg-view .mg[data-mg="${m.cur}"]`), view = $('#mg-view'); if (el && view) { const r = el.getBoundingClientRect(), vr = view.getBoundingClientRect(); if (r.top < vr.top || r.bottom > vr.bottom) view.scrollTop += r.top - vr.top - view.clientHeight / 3; } }
+  if (scroll) mgScroll('#mg-view', m.cur);
 }
+function mgScroll(sel, k){ const view = $(sel), el = view && view.querySelector(`.mg[data-mg="${k}"]`); if (!el) return; const r = el.getBoundingClientRect(), vr = view.getBoundingClientRect(); if (r.top < vr.top || r.bottom > vr.bottom) view.scrollTop += r.top - vr.top - view.clientHeight / 3; }
 function mgSet(v){
   const m = S.mg; if (!m) return; const P = m.P, c = P.chg[m.cur]; if (!c) return;
   c.s = c.s === v ? undefined : v;
@@ -10047,11 +10426,27 @@ document.addEventListener('click', ev => {
     case 'ptag-open': { S.ptagJump = a.dataset.pid; if (S.openId === a.dataset.id && desk.querySelector(`.sheet[data-id="${CSS.escape(a.dataset.id)}"]`)) ptagJumpDo(); else open(a.dataset.id); return; }
     case 'imgbar-close': { const img = S.imgSel; imgBarClose(); const ed = imgEditorOf(img); if (ed) ed.focus({preventScroll:true}); return; }
     case 'nav-back': return navStep(-1);
+    case 'cmp-file': $('#cmpFile').click(); return;
+    case 'cmp-paste': { const t = $('#cmp-text'); cmpText(t && t.value); return; }
+    case 'cmp-clear': { S.cmp = null; if (S.rev && S.rev.cmp) S.rev = null; renderDesk(); return; }
+    case 'cmp-from': return cmpGo(S.hp ? S.hp.ch : S.openId);
+    case 'cmp-show': { const m = S.cmp, i = +a.dataset.i; if (!m) return; m.open = m.open === i ? -1 : i; m.cur = 0; const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; if (m.open === i) { const v = $('#cmp-view'); if (v) { v.closest('.cmp-row').scrollIntoView({block: 'nearest'}); v.focus({preventScroll: true}); } } return; }
+    case 'cmp-step': { const m = S.cmp, pl = m && cmpPlan(m.open); if (!pl || !pl.n) return; m.cur = (m.cur + +a.dataset.dir + pl.n) % pl.n; return cmpPaint(true); }
+    case 'cmp-draft': { const m = S.cmp, i = +a.dataset.i, pl = m && cmpPlan(i), c = pl && S.entries.get(pl.id); if (!c) return;
+      histFlushAll(); const raw = m.src === 'backup' || m.src === 'loose';
+      const dr = rvDraft(c, raw ? m.name : `Compared: ${m.name}`, raw ? pl.theirs : cmpDraftBody(pl), pl.base);
+      open(c.id); const d = draftOf(c, dr); if (d) mgOpen(c, d); return; }
+    case 'cmp-add': cmpAdd(+a.dataset.i); return;
     case 'rv-merge': { open(a.dataset.id); const c = S.entries.get(a.dataset.id), d = c && draftOf(c, a.dataset.dr); if (d) mgOpen(c, d); else toast('That draft is gone; it may have been merged or deleted already.'); return; }
     case 'rv-take': { const s = S.rev && S.rev.sheets[+a.dataset.i], e = s && S.entries.get(s.id), k = a.dataset.k; if (!e) return; const old = e[k], v = s.theirs[k];
       if (v === undefined || v === '') delete e[k]; else e[k] = k === 'tags' ? [...v] : (RICH[e.kind] || []).includes(k) ? sanitize(v) : v; touch(e); s.fields = s.fields.filter(x => x !== k); renderIndex(); { const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; }
-      toast('Taken.', {label: 'Undo', run: () => { if (old === undefined) delete e[k]; else e[k] = old; touch(e); s.fields.push(k); if (S.panel === 'review') renderDesk(); }}); return; }
+      toast('Taken.', {label: 'Undo', run: () => { if (old === undefined) delete e[k]; else e[k] = old; touch(e); s.fields.push(k); if (S.panel === 'review' || S.panel === 'compare') renderDesk(); }}); return; }
     case 'rv-add': { const x = S.rev && S.rev.added[+a.dataset.i]; if (!x || S.entries.has(x.id)) return; x.project = S.rev.pid; if (x.kind === 'chapter') { const chs = manuscript(); x.order = chs.length ? Math.max(...chs.map(c => +c.order || 0)) + 1 : 0; } stage(x); S.rev.added.splice(+a.dataset.i, 1); renderIndex(); { const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; } toast(`“${titleOf(x)}” added to the story.`); return; }
+    case 'rm-mode': { S.rm3 = a.dataset.v === '3d'; if (!S.rm3) rm3Spin(false); savePrefs(); const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; return; }
+    case 'rm-zoom': rm3Zoom(+a.dataset.k || 1); return rmDraw();
+    case 'rm-view': S.rmView = null; return rmDraw();
+    case 'rm-spin': return rm3Spin(!S.rmSpin);
+    case 'rm-sphere': { const p = project(); if (!p) return; const old = p.relPos3; delete p.relPos3; touch(p); { const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; } toast('Characters spread on a sphere again.', {label: 'Undo', run: () => { p.relPos3 = old; touch(p); if (S.panel === 'relmap') renderDesk(); }}); return; }
     case 'rm-circle': { const p = project(); if (!p) return; const old = p.relPos; delete p.relPos; touch(p); { const y = desk.scrollTop; renderDesk(); desk.scrollTop = y; } toast('Dots arranged in a circle.', {label: 'Undo', run: () => { p.relPos = old; touch(p); if (S.panel === 'relmap') renderDesk(); }}); return; }
     case 'bd-addrel': { const p = project(); if (!p) return; const ids = bdRelMissing(bdOf(p)), before = bdSnap(p); for (const id of ids) { const [x, y] = bdSpot(p); bdOf(p).cards.push({id: shortId(), x, y, ref: id}); bdRender(); } bdSave(p, `${plural(ids.length, 'character')} added to the board.`, before); return bdRender(); }
     case 'bd-idea': { const p = project(); if (!p) return; S.bdEdit = bdAdd(p, {text: ''}); bdRender(); bdEditFocus(); return; }
@@ -10431,6 +10826,7 @@ $('#importText').addEventListener('change', async ev => {
   if (await impLoad(f) && S.imp.chs) toast(`Loaded “${f.name}”.`);
 });
 $('#importFile').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) restore(f); });
+$('#cmpFile').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) cmpFile(f); });
 $('#reviewFile').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (f) reviewIn(f); });
 
 async function menuAction(m){
@@ -10502,6 +10898,7 @@ async function menuAction(m){
   if (m === 'replace') { S.frFrom = S.openId || null; return showPanel('replace'); }
   if (m === 'print') { if (!manuscript().length) { toast('This story has no chapters to print yet.'); return; } return printManuscript(p); }
   if (m === 'import') return showPanel('import');
+  if (m === 'compare') return cmpGo(S.openId && S.entries.get(S.openId) && S.entries.get(S.openId).kind === 'chapter' ? S.openId : null);
   if (m === 'export-md') return offer(`${slug(p.title)}-story-bible.md`, storyMarkdown(p));
   if (m === 'export-docx') return exportDocx(p);
   if (m === 'export-doc') return exportDocument(p);
@@ -10772,7 +11169,7 @@ function qsItems(){
     if (S.openId) cmd(S.refOn ? 'Close the reference panel' : 'Reference panel', () => qsFire({act: 'ref-toggle'}));
     cmd(S.focus ? 'Leave focus mode' : 'Focus mode', () => menuAction('focus'));
     cmd('Sprint', () => $('#spBtn').click(), 'A timer with an optional word goal');
-    for (const [m, t] of [['replace', 'Find and replace'], ['import', 'Import chapters'], ['dup-story', 'Duplicate this story'], ['export-docx', 'Export: Word manuscript'], ['export-doc', 'Export: Word document'], ['export-epub', 'Export: e-book (EPUB)'], ['export-html', 'Export: web page'], ['export-ms-md', 'Export: Markdown'], ['export-txt', 'Export: text'], ['export-md', 'Export: sheets and notes as Markdown'], ['print', 'Print or save as PDF'], ['backup-story', 'Back up this story']]) cmd(t, () => menuAction(m));
+    for (const [m, t] of [['replace', 'Find and replace'], ['compare', 'Compare versions'], ['import', 'Import chapters'], ['dup-story', 'Duplicate this story'], ['export-docx', 'Export: Word manuscript'], ['export-doc', 'Export: Word document'], ['export-epub', 'Export: e-book (EPUB)'], ['export-html', 'Export: web page'], ['export-ms-md', 'Export: Markdown'], ['export-txt', 'Export: text'], ['export-md', 'Export: sheets and notes as Markdown'], ['print', 'Print or save as PDF'], ['backup-story', 'Back up this story']]) cmd(t, () => menuAction(m));
   }
   if (S.mode === 'file') cmd('Save file', () => menuAction('offline'), 'Ctrl+S');
   for (const [m, t] of [['new-story', 'New story'], ['bin', 'Trash'], ['backup', 'Back up all stories'], ['restore', 'Restore from a backup'], ['help', 'Help']]) cmd(t, () => menuAction(m));

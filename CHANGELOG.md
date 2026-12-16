@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9 (2026-12-16)
+
+- **3D relationship map:** a Flat / 3D switch on the relationship map. In 3D the characters and their lines spread on a sphere you can turn by dragging (Shift-drag moves it), zoom with a pinch or − and +, and turn with the arrow keys. Nearer characters are larger, farther ones fainter. Drag a character to place it (Quire remembers it); *Arrange on a sphere* starts over; *Turn slowly* spins the map until you touch it (not offered when your system asks for less motion). The flat map keeps its own layout, and the list below the map stays.
+- The browser's own search (Ctrl+F) no longer finds words in the closed Story and Options menus, or opens them.
+- Quire is now about 1,100 KB, up from 1,087 KB.
+
+## 1.8 (2026-11-22)
+
+- **Compare versions** (Story ▾, or *Compare versions…* in a chapter's Version history): set an AO3 download or saved AO3 chapter page, a Word, text or Markdown file, pasted text, or a Quire backup against your story and see every difference. Quire pairs the chapters by title or by the words they share (you can change any pairing), says which are the same and how many changes the others have, and marks each change in the text, with ← → to step through them and a switch to hide unchanged paragraphs. *Bring into a draft* opens Merge changes to take or leave each change; *Add as a new chapter* takes a chapter you don't have. AO3 summaries and notes are left out, your marks, links, images and videos don't count as differences, quotes and dashes are matched to your typing settings, and changes in quote or dash style alone aren't counted.
+- **Restoring a backup** of a story you already have now offers *Compare first*: the same comparison, plus the sheets and notes that differ and what's only in the backup, to take or add one by one.
+- Options → Chapter history: *Thin now* is a regular menu row with its explanation under it.
+- Quire is now about 1,087 KB, up from 1,058 KB.
+
 ## 1.7 (2026-11-07)
 
 - **Safer saved files:** every file saved from Quire now carries the same security rule as the download, and the rule lets only Quire's own program run (named by its fingerprint), so a script slipped into a saved file is blocked by the browser.

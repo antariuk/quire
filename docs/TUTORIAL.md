@@ -139,6 +139,10 @@ Under **Also known as**, list a character's or place's other names (*Sherlock, M
 
 ![The relationship map](tutorial/relmap.png)
 
+Switch the map to **3D** and the same characters spread on a sphere. Drag the background to turn it, pinch or use − and + to zoom, and drag a character to put it where you like. Nearer characters are larger and farther ones fainter, so a big cast untangles as you turn it. *Turn slowly* spins it on its own until you touch it, and *Flat* brings the flat map back.
+
+![The relationship map in 3D](tutorial/relmap-3d.png)
+
 **Your own fields** sit under the tags: press *+ Add your own field* to add fields like Magic, Rank or Born, as one line, longer text, a choice list, a number or a date. They appear on every character (or place, note, chapter or story arc, or on the story overview) in the story, or in all your stories if you tick *Every story*.
 
 ![Your own fields on a character sheet](tutorial/fields.png) Hints under each field explain what it's for; Options → Layout → Field hints makes them smaller or hides them.
@@ -240,6 +244,10 @@ Click a section's heading to fold it; Quire remembers.
 **Import chapters** (Story → Import chapters) reads Word documents (.docx), text and Markdown files, or pasted text. Quire shows the chapters it found before adding anything. A new chapter starts at each heading, or at lines like "Chapter 3" or "Prologue". From Word, italics, bold, scene breaks, lists, links and images come along, comments become Quire comments, tracked changes are taken as accepted, and footnotes go at the end of their chapter. You can also just drop a file onto Quire.
 
 ![Importing a Word document: the whole Adventures of Sherlock Holmes](tutorial/import.png)
+
+**Compare versions** (Story → Compare versions…) shows how another version differs from your story: an AO3 download or a saved AO3 chapter page, a Word, text or Markdown file, text pasted from AO3's edit box, or a Quire backup. It's made for edits you did somewhere else, such as quick fixes straight on AO3. Quire pairs the chapters by title, or by the words they share, and says for each one whether it's the same or how many changes it has; change a pairing with its menu if it's wrong. *Show changes* marks every change in the text, red for your story and green for the other version: step through them with ← and →, or hide the paragraphs that are the same. *Bring into a draft* puts the other version into a draft of that chapter and opens Merge changes, where you take or leave each change. Straight versus curly quotes and -- versus — don't count as changes, and AO3's summaries and notes are left out. From a chapter, *Compare versions…* in its Version history starts with that chapter. Restoring a backup of a story you already have offers *Compare first*, which also lists the sheets and notes that differ.
+
+![Compare versions: a chapter from an AO3 download with two changes marked](tutorial/compare.png)
 
 **E-book** (Options → Export → E-book) makes an EPUB for Apple Books, Kobo, Google Play Books, and Kindle through Send to Kindle, with a table of contents, a title page, a simple cover, and your dedication, epigraph, acknowledgments and about-the-author page if you wrote them.
 
